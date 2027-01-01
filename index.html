@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English with Love • Kelas 4 SD/MI Semester 2 (KBC)</title>
+  <style>
+    :root {
+      --bg-a: #e0f2fe;
+      --bg-b: #fef9c3;
+      --bg-c: #dcfce7;
+      --text: #1e293b;
+      --muted: #475569;
+      --white: #ffffff;
+      --sky: #0ea5e9;
+      --sky-dark: #0284c7;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --amber: #f59e0b;
+      --pink: #ec4899;
+      --purple: #8b5cf6;
+      --rose: #f43f5e;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 50%, var(--bg-c) 100%);
+      min-height: 100vh;
+      padding-bottom: 56px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 4px solid #bae6fd;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.08);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      text-align: left;
+      padding: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #38bdf8, #34d399);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 10px rgba(14, 165, 233, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--sky-dark);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-dark);
+    }
+
+    .star-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef3c7;
+      border: 2px solid #fcd34d;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: #b45309;
+      font-size: 15px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.15);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    main {
+      padding-top: 20px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: rgba(255, 255, 255, 0.96);
+      border: 4px solid #bae6fd;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .hero {
+        flex-direction: row;
+        text-align: left;
+        padding: 28px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #d1fae5;
+      color: #047857;
+      border: 1px solid #6ee7b7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.25;
+      color: #0f172a;
+    }
+
+    @media (min-width: 640px) {
+      .hero h2 {
+        font-size: 30px;
+      }
+    }
+
+    .hero h2 span {
+      color: var(--pink);
+    }
+
+    .hero p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .progress-wrap {
+        margin: 0;
+      }
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #10b981, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .mascot {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e0f2fe, #fce7f3);
+      border: 4px solid #fff;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 62px;
+      flex-shrink: 0;
+      animation: float 3.2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Section Title */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h3 {
+      margin: 0;
+      font-size: 20px;
+      color: #0f172a;
+    }
+
+    .open-pill {
+      font-size: 12px;
+      font-weight: 800;
+      color: #047857;
+      background: #ffffff;
+      border: 2px solid #a7f3d0;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Units Grid */
+    .units-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .units-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .units-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .unit-card {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 4px solid #cbd5e1;
+      background: #fff;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: transform 0.15s ease;
+    }
+
+    .unit-card:active {
+      transform: scale(0.98);
+    }
+
+    .unit-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .unit-emoji {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .unit-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .mini-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+    }
+
+    .mini-badge.done {
+      background: #d1fae5;
+      border-color: #6ee7b7;
+      color: #047857;
+    }
+
+    .unit-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .unit-title {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .unit-sub {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .unit-kbc {
+      font-size: 11px;
+      font-weight: 700;
+      color: #be185d;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #fbcfe8;
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+
+    .btn-open-unit {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Color Themes per Unit */
+    .theme-orange { background: #fff7ed; border-color: #fdba74; }
+    .theme-orange .unit-num { background: #ffedd5; color: #c2410c; }
+    .theme-orange .btn-open-unit { background: #f97316; }
+
+    .theme-sky { background: #f0f9ff; border-color: #7dd3fc; }
+    .theme-sky .unit-num { background: #e0f2fe; color: #0369a1; }
+    .theme-sky .btn-open-unit { background: #0ea5e9; }
+
+    .theme-emerald { background: #ecfdf5; border-color: #6ee7b7; }
+    .theme-emerald .unit-num { background: #d1fae5; color: #047857; }
+    .theme-emerald .btn-open-unit { background: #10b981; }
+
+    .theme-purple { background: #faf5ff; border-color: #d8b4fe; }
+    .theme-purple .unit-num { background: #f3e8ff; color: #7e22ce; }
+    .theme-purple .btn-open-unit { background: #8b5cf6; }
+
+    .theme-amber { background: #fffbeb; border-color: #fcd34d; }
+    .theme-amber .unit-num { background: #fef3c7; color: #b45309; }
+    .theme-amber .btn-open-unit { background: #f59e0b; }
+
+    .theme-pink { background: #fdf2f8; border-color: #f9a8d4; }
+    .theme-pink .unit-num { background: #fce7f3; color: #be185d; }
+    .theme-pink .btn-open-unit { background: #ec4899; }
+
+    /* Back button & Unit Header */
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--sky-dark);
+      border: 2px solid #7dd3fc;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .unit-header {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 4px solid #7dd3fc;
+      background: #f0f9ff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .unit-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .unit-header-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      flex-shrink: 0;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 8px;
+      border-radius: 18px;
+      border: 2px solid #ffffff;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    @media (min-width: 640px) {
+      .tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .tab-btn {
+      padding: 12px 10px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #475569;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--sky);
+      color: #ffffff;
+      border-color: var(--sky-dark);
+      box-shadow: 0 4px 10px rgba(14, 165, 233, 0.25);
+    }
+
+    /* Flashcards */
+    .tip-box {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0369a1;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .flash-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .flash-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .flash-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 228px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s ease;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+      border: 3px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: #f0f9ff;
+      border-color: #7dd3fc;
+    }
+
+    .card-emoji {
+      font-size: 46px;
+      line-height: 1;
+    }
+
+    .card-word {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .card-phonetic {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .card-mean {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0369a1;
+    }
+
+    .card-ex {
+      margin: 2px 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      font-style: italic;
+    }
+
+    .btn-sound {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-sound:active {
+      transform: scale(0.96);
+    }
+
+    /* Panel Cards (Material, Games, Quiz) */
+    .panel {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 4px solid #e2e8f0;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      color: #0f172a;
+    }
+
+    .panel-sub {
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .grammar-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table.grammar {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 420px;
+    }
+
+    table.grammar th,
+    table.grammar td {
+      border: 1px solid #bae6fd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    table.grammar th {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
+    }
+
+    /* Practical Usage Cards */
+    .usage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .usage-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .usage-card {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .usage-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      background: #d1fae5;
+      color: #047857;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .usage-en {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .usage-id {
+      margin: 2px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* Reading Practice Paragraphs */
+    .reading-card {
+      background: #fffbeb;
+      border: 3px solid #fcd34d;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .reading-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .reading-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .reading-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #b45309;
+    }
+
+    .reading-en {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.7;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #fde68a;
+    }
+
+    .reading-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-listen {
+      background: #f59e0b;
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-toggle-tr {
+      background: #ffffff;
+      color: #92400e;
+      border: 2px solid #fcd34d;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .reading-tr {
+      margin-top: 10px;
+      background: #ffffff;
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    /* Dialogue */
+    .dialogue-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #eef2ff;
+      border: 2px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .dialogue-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .dialogue-body {
+      flex: 1;
+    }
+
+    .dialogue-speaker {
+      font-size: 11px;
+      font-weight: 800;
+      color: #4338ca;
+      text-transform: uppercase;
+    }
+
+    .dialogue-en {
+      margin: 2px 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .dialogue-id {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* KBC Box */
+    .kbc-box {
+      background: linear-gradient(135deg, #fdf2f8, #fefce8);
+      border: 4px solid #f9a8d4;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .kbc-box {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    /* Games */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .match-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .match-opt {
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: #334155;
+      font-size: 13px;
+    }
+
+    .builder-slot {
+      min-height: 60px;
+      border: 3px dashed #7dd3fc;
+      background: #f0f9ff;
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      background: #ffffff;
+      color: #0369a1;
+      border: 2px solid #7dd3fc;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .chip.selected {
+      background: #0ea5e9;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+
+    .btn-primary {
+      background: #10b981;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Quiz */
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .quiz-opts {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      padding: 14px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .quiz-opt.correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+    .quiz-opt.wrong {
+      background: #ffe4e6;
+      border-color: #f43f5e;
+      color: #9f1239;
+    }
+
+    .quiz-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .feedback-box.ok {
+      background: #d1fae5;
+      color: #065f46;
+      border: 2px solid #6ee7b7;
+    }
+
+    .feedback-box.no {
+      background: #ffe4e6;
+      color: #9f1239;
+      border: 2px solid #fda4af;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .reset-link {
+      background: transparent;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      margin-top: 24px;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button class="brand" id="brand-btn" type="button">
+        <div class="brand-logo">💖</div>
+        <div>
+          <h1 class="brand-title">English with Love</h1>
+          <p class="brand-sub">Kelas 4 SD/MI • Sem. 2 (KBC)</p>
+        </div>
+      </button>
+      <div class="star-pill">
+        <span>⭐</span>
+        <span id="total-stars">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="home-view">
+      <div class="hero">
+        <div style="flex:1;">
+          <span class="hero-badge">✨ Kurikulum Berbasis Cinta • Kemenag</span>
+          <h2>Ayo Belajar Bahasa Inggris dengan <span>Hati Gembira!</span></h2>
+          <p>Semua unit Semester 2 sudah terbuka tanpa kunci! Pilih unit mana saja, baca paragraf pendeknya, dengarkan suaranya, mainkan gamenya, dan kumpulkan bintangmu! 🌟</p>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Progres Belajar Semester 2</span>
+              <span id="overall-progress-text">0 / 6 Unit</span>
+            </div>
+            <div class="progress-track">
+              <div id="overall-progress-bar" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mascot">🦉</div>
+      </div>
+
+      <div class="section-head">
+        <h3>📚 Pilih Unit Belajar (Semester 2)</h3>
+        <span class="open-pill">🔓 Semua Unit Terbuka</span>
+      </div>
+
+      <div id="units-grid" class="units-grid"></div>
+
+      <div style="text-align:center;">
+        <button id="reset-btn" class="reset-link" type="button">Ulangi Progres Belajar dari Awal</button>
+      </div>
+    </section>
+
+    <!-- UNIT DETAIL VIEW -->
+    <section id="unit-view" class="hidden">
+      <button id="back-btn" class="btn-back" type="button">← Kembali ke Daftar Unit</button>
+
+      <div id="unit-header" class="unit-header">
+        <div class="unit-header-left">
+          <div id="unit-icon" class="unit-header-icon">🍳</div>
+          <div>
+            <span id="unit-badge" class="unit-num">UNIT 7</span>
+            <h2 id="unit-title" style="margin:0; font-size:20px;">Judul Unit</h2>
+            <p id="unit-sub" style="margin:2px 0 0; font-size:13px; color:#475569; font-weight:700;">Subjudul</p>
+          </div>
+        </div>
+        <div class="star-pill" id="unit-score-pill">⭐ Skor Kuis: 0/5</div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="vocab" type="button">🗂️ Kosakata (12)</button>
+        <button class="tab-btn" data-tab="material" type="button">📖 Materi & Cinta</button>
+        <button class="tab-btn" data-tab="games" type="button">🎮 Mini-Games</button>
+        <button class="tab-btn" data-tab="quiz" type="button">🏆 Kuis (5 Soal)</button>
+      </div>
+
+      <div id="tab-content"></div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       DATA LENGKAP KURIKULUM: UNIT 7 - UNIT 12 (SEMESTER 2 KELAS 4 SD/MI)
+       Dilengkapi: 12 Kosakata, Grammar Mini, Praktek Penggunaan,
+                   2 Paragraf Sederhana (Reading Practice), Dialog, KBC & Kuis
+       ===================================================================== */
+    var UNITS = [
+      {
+        id: 7,
+        theme: "theme-orange",
+        icon: "🍳",
+        title: "I Can Make Fried Egg in the Kitchen",
+        sub: "Can / Can't & aktivitas di ruangan rumah",
+        kbcValue: "Cinta & Membantu Orang Tua di Rumah",
+        kbcMessage: "Rumah adalah tempat pertama kita belajar tentang cinta. Membantu ibu memasak di dapur, menyapu lantai, atau menyiram tanaman adalah wujud bakti kepada orang tua. Biasakan berkata 'Let me help you, Mom/Dad!'",
+        vocab: [
+          { word: "Make fried egg", phonetic: "/meik fraid eg/", mean: "Membuat telur goreng", emoji: "🍳", ex: "I can make fried egg in the kitchen.", exId: "Aku bisa membuat telur goreng di dapur." },
+          { word: "Cook rice", phonetic: "/kuk rais/", mean: "Memasak nasi", emoji: "🍚", ex: "My mother can cook rice well.", exId: "Ibuku bisa memasak nasi dengan enak." },
+          { word: "Wash dishes", phonetic: "/wosh dishes/", mean: "Mencuci piring", emoji: "🍽️", ex: "I wash dishes after dinner.", exId: "Aku mencuci piring setelah makan malam." },
+          { word: "Sweep the floor", phonetic: "/swiip dhe flor/", mean: "Menyapu lantai", emoji: "🧹", ex: "She can sweep the floor every morning.", exId: "Dia bisa menyapu lantai setiap pagi." },
+          { word: "Read a book", phonetic: "/riid e buk/", mean: "Membaca buku", emoji: "📖", ex: "He reads a book in the living room.", exId: "Dia membaca buku di ruang tamu." },
+          { word: "Watch TV", phonetic: "/woch ti-vi/", mean: "Menonton TV", emoji: "📺", ex: "We watch TV together in the evening.", exId: "Kami menonton TV bersama di sore hari." },
+          { word: "Sleep", phonetic: "/sliip/", mean: "Tidur", emoji: "😴", ex: "I sleep in my bedroom at night.", exId: "Aku tidur di kamarku pada malam hari." },
+          { word: "Study", phonetic: "/stadi/", mean: "Belajar", emoji: "✏️", ex: "Ahmad can study in his bedroom.", exId: "Ahmad bisa belajar di kamarnya." },
+          { word: "Water the plants", phonetic: "/woter dhe plants/", mean: "Menyiram tanaman", emoji: "🌱", ex: "I water the plants in the garden.", exId: "Aku menyiram tanaman di kebun." },
+          { word: "Kitchen", phonetic: "/kichen/", mean: "Dapur", emoji: "🧑‍🍳", ex: "The stove is in the kitchen.", exId: "Kompor ada di dapur." },
+          { word: "Living room", phonetic: "/living rum/", mean: "Ruang tamu", emoji: "🛋️", ex: "We welcome guests in the living room.", exId: "Kami menyambut tamu di ruang tamu." },
+          { word: "Bedroom", phonetic: "/bedrum/", mean: "Kamar tidur", emoji: "🛏️", ex: "My bedroom is clean and tidy.", exId: "Kamarku bersih dan rapi." }
+        ],
+        explanation: "Kita memakai kata 'can' untuk hal yang BISA dilakukan, dan 'cannot (can't)' untuk hal yang BELUM BISA dilakukan. Setelah can, kata kerja tetap bentuk dasar (tanpa -s/-ing).",
+        grammar: [
+          { type: "Positif (+)", pattern: "Subjek + can + Kata Kerja", example: "I can cook in the kitchen." },
+          { type: "Negatif (-)", pattern: "Subjek + can't + Kata Kerja", example: "He can't swim in the pool." },
+          { type: "Tanya (?)", pattern: "Can + Subjek + Kata Kerja?", example: "Can you sweep the floor?" }
+        ],
+        usage: [
+          { label: "Positif (+)", en: "I can make fried egg in the kitchen.", id: "Aku bisa membuat telur goreng di dapur." },
+          { label: "Positif (+)", en: "She can water the plants in the garden.", id: "Dia bisa menyiram tanaman di kebun." },
+          { label: "Negatif (-)", en: "My little brother can't wash dishes yet.", id: "Adik laki-lakiku belum bisa mencuci piring." },
+          { label: "Tanya (?)", en: "Can you help me sweep the floor, please?", id: "Bisakah kamu membantuku menyapu lantai?" }
+        ],
+        readings: [
+          {
+            title: "Paragraph 1: Helping Mom in the Kitchen",
+            en: "On Sunday morning, my family is at home. I can help my mother in the kitchen. I can wash dishes and make fried egg for breakfast. My father says thank you with a big smile. I feel very happy because helping parents is a way to show love.",
+            id: "Pada hari Minggu pagi, keluargaku berada di rumah. Aku bisa membantu ibuku di dapur. Aku bisa mencuci piring dan membuat telur goreng untuk sarapan. Ayahku mengucapkan terima kasih dengan senyuman lebar. Aku merasa sangat senang karena membantu orang tua adalah cara menunjukkan rasa cinta."
+          },
+          {
+            title: "Paragraph 2: Our Clean and Cozy House",
+            en: "Every room in my house is clean. In the living room, my sister can sweep the floor every afternoon. In the bedroom, I can study and read a book quietly. I can't cook spicy food yet, so I always ask my mother first. We love our home very much.",
+            id: "Setiap ruangan di rumahku bersih. Di ruang tamu, kakak perempuanku bisa menyapu lantai setiap sore. Di kamar tidur, aku bisa belajar dan membaca buku dengan tenang. Aku belum bisa memasak makanan pedas, jadi aku selalu bertanya kepada ibuku dulu. Kami sangat menyayangi rumah kami."
+          }
+        ],
+        dialogue: [
+          { speaker: "Siti", avatar: "👧", en: "What can you do in the kitchen, Ahmad?", id: "Apa yang bisa kamu lakukan di dapur, Ahmad?" },
+          { speaker: "Ahmad", avatar: "👦", en: "I can make fried egg and help my mother cook rice.", id: "Aku bisa membuat telur goreng dan membantu ibuku memasak nasi." },
+          { speaker: "Siti", avatar: "👧", en: "That is very kind! I can sweep the floor in the living room.", id: "Kamu baik sekali! Aku bisa menyapu lantai di ruang tamu." },
+          { speaker: "Ahmad", avatar: "👦", en: "Let us help our parents every day!", id: "Ayo bantu orang tua kita setiap hari!" }
+        ],
+        builder: {
+          prompt: "Susun menjadi: 'Aku bisa memasak di dapur'",
+          words: ["I", "can", "cook", "in", "the", "kitchen"],
+          answer: "I can cook in the kitchen"
+        },
+        quiz: [
+          { q: "Where do you cook fried egg?", opts: ["Bedroom", "Kitchen", "Garden", "Garage"], ans: 1, exp: "Memasak telur goreng dilakukan di dapur (kitchen)." },
+          { q: "What is 'Menyapu lantai' in English?", opts: ["Wash dishes", "Sweep the floor", "Cook rice", "Watch TV"], ans: 1, exp: "'Sweep the floor' artinya menyapu lantai." },
+          { q: "I ___ help my parents at home. (bisa)", opts: ["can't", "is", "can", "am"], ans: 2, exp: "Gunakan 'can' untuk menyatakan kemampuan (bisa)." },
+          { q: "Which activity do you do in the garden?", opts: ["Water the plants", "Sleep", "Cook rice", "Watch TV"], ans: 0, exp: "Menyiram tanaman dilakukan di kebun/halaman." },
+          { q: "Membantu orang tua di rumah adalah wujud...", opts: ["Malas", "Marah", "Cinta dan bakti", "Lupa"], ans: 2, exp: "Sesuai nilai KBC, membantu orang tua adalah wujud cinta dan bakti." }
+        ]
+      },
+      {
+        id: 8,
+        theme: "theme-sky",
+        icon: "⏰",
+        title: "Be On Time!",
+        sub: "Membaca jam (Telling time)",
+        kbcValue: "Cinta Kedisiplinan & Menghargai Waktu",
+        kbcMessage: "Waktu adalah karunia dari Allah yang tidak bisa diulang. Datang tepat waktu ke sekolah, bangun pagi, dan salat tepat waktu menunjukkan rasa syukur dan cinta kita pada kedisiplinan.",
+        vocab: [
+          { word: "O'clock", phonetic: "/o-klok/", mean: "Jam tepat", emoji: "🕛", ex: "It is seven o'clock.", exId: "Sekarang pukul tujuh tepat." },
+          { word: "Half past", phonetic: "/haf past/", mean: "Lewat 30 menit", emoji: "🕧", ex: "It is half past eight.", exId: "Sekarang pukul setengah sembilan." },
+          { word: "Quarter past", phonetic: "/kworter past/", mean: "Lewat 15 menit", emoji: "🕒", ex: "It is quarter past nine.", exId: "Sekarang pukul sembilan lewat lima belas." },
+          { word: "Quarter to", phonetic: "/kworter tu/", mean: "Kurang 15 menit", emoji: "🕘", ex: "It is quarter to ten.", exId: "Sekarang pukul sepuluh kurang lima belas." },
+          { word: "Morning", phonetic: "/morning/", mean: "Pagi hari", emoji: "🌅", ex: "Good morning, friends!", exId: "Selamat pagi, teman-teman!" },
+          { word: "Afternoon", phonetic: "/afternun/", mean: "Siang / sore hari", emoji: "☀️", ex: "I play in the afternoon.", exId: "Aku bermain pada sore hari." },
+          { word: "Evening", phonetic: "/ivning/", mean: "Petang", emoji: "🌇", ex: "We have dinner in the evening.", exId: "Kami makan malam saat petang." },
+          { word: "Night", phonetic: "/nait/", mean: "Malam hari", emoji: "🌙", ex: "I sleep at night.", exId: "Aku tidur pada malam hari." },
+          { word: "Wake up", phonetic: "/weik ap/", mean: "Bangun tidur", emoji: "🥱", ex: "I wake up at five o'clock.", exId: "Aku bangun tidur pukul lima." },
+          { word: "Early", phonetic: "/erli/", mean: "Lebih awal", emoji: "🐦", ex: "She arrives early at school.", exId: "Dia tiba lebih awal di sekolah." },
+          { word: "Late", phonetic: "/leit/", mean: "Terlambat", emoji: "🏃", ex: "Do not be late for class!", exId: "Jangan terlambat masuk kelas!" },
+          { word: "Clock", phonetic: "/klok/", mean: "Jam dinding", emoji: "🕰️", ex: "Look at the clock on the wall.", exId: "Lihatlah jam di dinding." }
+        ],
+        explanation: "Untuk jam tepat (00) gunakan 'o'clock'. Lewat 30 menit gunakan 'half past'. Lewat 15 menit gunakan 'quarter past', dan kurang 15 menit gunakan 'quarter to'.",
+        grammar: [
+          { type: "Jam Tepat", pattern: "It is + [angka] + o'clock", example: "06.00 = It is six o'clock." },
+          { type: "Lewat 30 Menit", pattern: "It is half past + [angka]", example: "07.30 = It is half past seven." },
+          { type: "Tanya Jam (?)", pattern: "What time is it?", example: "It is quarter past eight." }
+        ],
+        usage: [
+          { label: "Jam Tepat", en: "It is seven o'clock in the morning.", id: "Sekarang pukul tujuh tepat pagi hari." },
+          { label: "Lewat 30 Menit", en: "The class starts at half past seven.", id: "Kelas dimulai pukul setengah delapan." },
+          { label: "Lewat 15 Menit", en: "We have a break at quarter past nine.", id: "Kami istirahat pukul sembilan lewat lima belas." },
+          { label: "Tanya (?)", en: "What time do you wake up every day?", id: "Jam berapa kamu bangun setiap hari?" }
+        ],
+        readings: [
+          {
+            title: "Paragraph 1: A Good Student Is On Time",
+            en: "Look at the clock on the wall. It is six o'clock in the morning. I wake up early and prepare my school bag. Our class begins at seven o'clock. I do not want to be late because I respect my teacher and friends.",
+            id: "Lihatlah jam di dinding. Sekarang pukul enam pagi. Aku bangun lebih awal dan menyiapkan tas sekolahku. Kelas kami dimulai pukul tujuh tepat. Aku tidak ingin terlambat karena aku menghormati guru dan teman-temanku."
+          },
+          {
+            title: "Paragraph 2: My Afternoon and Night Time",
+            en: "At half past twelve, school is over and I go home. I rest and play with my friends in the afternoon. In the evening, at quarter to seven, my family eats dinner together. At nine o'clock at night, I sleep so I can wake up fresh tomorrow.",
+            id: "Pada pukul setengah satu siang, sekolah selesai dan aku pulang ke rumah. Aku beristirahat dan bermain dengan teman-temanku di sore hari. Pada petang hari, pukul tujuh kurang lima belas, keluargaku makan malam bersama. Pada pukul sembilan malam, aku tidur agar besok bisa bangun dengan segar."
+          }
+        ],
+        dialogue: [
+          { speaker: "Budi", avatar: "👦", en: "Rina, what time is it now?", id: "Rina, jam berapa sekarang?" },
+          { speaker: "Rina", avatar: "👧", en: "It is half past six in the morning.", id: "Sekarang pukul setengah tujuh pagi." },
+          { speaker: "Budi", avatar: "👦", en: "We must go to school early so we are not late!", id: "Kita harus berangkat lebih awal agar tidak terlambat!" },
+          { speaker: "Rina", avatar: "👧", en: "Yes! Being on time is a great habit.", id: "Ya! Tepat waktu adalah kebiasaan yang hebat." }
+        ],
+        builder: {
+          prompt: "Susun menjadi: 'Sekarang pukul tujuh tepat'",
+          words: ["It", "is", "seven", "o'clock"],
+          answer: "It is seven o'clock"
+        },
+        quiz: [
+          { q: "07.00 in English is...", opts: ["Seven o'clock", "Half past seven", "Six o'clock", "Eight o'clock"], ans: 0, exp: "Jam tepat (00) menggunakan kata 'o'clock'." },
+          { q: "What does 'Half past' mean?", opts: ["Tepat", "Lewat 15 menit", "Lewat 30 menit", "Kurang 15 menit"], ans: 2, exp: "'Half past' artinya lewat 30 menit." },
+          { q: "'Quarter to' means...", opts: ["Lewat 15 menit", "Kurang 15 menit", "Jam tepat", "Lewat 30 menit"], ans: 1, exp: "'Quarter to' artinya kurang 15 menit menuju jam berikutnya." },
+          { q: "If you come before the bell rings, you are...", opts: ["Late", "Night", "Early", "Sleep"], ans: 2, exp: "Datang sebelum bel berbunyi artinya lebih awal (early)." },
+          { q: "Datang ke sekolah tepat waktu melatih sikap...", opts: ["Disiplin", "Lupa waktu", "Sombong", "Bosan"], ans: 0, exp: "Menghargai waktu adalah wujud cinta pada kedisiplinan." }
+        ]
+      },
+      {
+        id: 9,
+        theme: "theme-emerald",
+        icon: "🎒",
+        title: "I Go to School after Having Breakfast",
+        sub: "Rutinitas harian (Daily activities)",
+        kbcValue: "Cinta Kebersihan Diri & Semangat Belajar",
+        kbcMessage: "Sebelum menuntut ilmu, biasakan menjaga kebersihan diri, berdoa, dan sarapan sehat agar tubuh kuat. Kebersihan adalah sebagian dari iman dan wujud cinta pada diri sendiri.",
+        vocab: [
+          { word: "Have breakfast", phonetic: "/hav brekfast/", mean: "Sarapan pagi", emoji: "🥣", ex: "I have breakfast before school.", exId: "Aku sarapan sebelum sekolah." },
+          { word: "Brush teeth", phonetic: "/brash tith/", mean: "Menggosok gigi", emoji: "🪥", ex: "I brush my teeth twice a day.", exId: "Aku menggosok gigi dua kali sehari." },
+          { word: "Take a bath", phonetic: "/teik e bath/", mean: "Mandi", emoji: "🛁", ex: "She takes a bath every morning.", exId: "Dia mandi setiap pagi." },
+          { word: "Get dressed", phonetic: "/get drest/", mean: "Memakai seragam", emoji: "👕", ex: "I get dressed for school.", exId: "Aku memakai seragam sekolah." },
+          { word: "Go to school", phonetic: "/gou tu skul/", mean: "Pergi ke sekolah", emoji: "🎒", ex: "We go to school happily.", exId: "Kami pergi ke sekolah dengan gembira." },
+          { word: "Have lunch", phonetic: "/hav lanch/", mean: "Makan siang", emoji: "🍱", ex: "I have lunch at twelve o'clock.", exId: "Aku makan siang pukul dua belas." },
+          { word: "Play with friends", phonetic: "/plei with frends/", mean: "Bermain bersama teman", emoji: "⚽", ex: "They play with friends in the afternoon.", exId: "Mereka bermain dengan teman di sore hari." },
+          { word: "Do homework", phonetic: "/du homwerk/", mean: "Mengerjakan PR", emoji: "📝", ex: "I do homework after resting.", exId: "Aku mengerjakan PR setelah istirahat." },
+          { word: "Have dinner", phonetic: "/hav diner/", mean: "Makan malam", emoji: "🍲", ex: "My family has dinner together.", exId: "Keluargaku makan malam bersama." },
+          { word: "Go to bed", phonetic: "/gou tu bed/", mean: "Pergi tidur", emoji: "🛌", ex: "I go to bed at nine o'clock.", exId: "Aku pergi tidur pukul sembilan." },
+          { word: "Pray", phonetic: "/prei/", mean: "Berdoa / salat", emoji: "🤲", ex: "We pray before eating and sleeping.", exId: "Kami berdoa sebelum makan dan tidur." },
+          { word: "Help parents", phonetic: "/help perents/", mean: "Membantu orang tua", emoji: "🤝", ex: "I love to help parents at home.", exId: "Aku suka membantu orang tua di rumah." }
+        ],
+        explanation: "Gunakan kata 'after' (setelah) atau 'before' (sebelum) untuk menghubungkan dua kegiatan harian. Contoh: I go to school after having breakfast.",
+        grammar: [
+          { type: "Setelah (After)", pattern: "Kegiatan 2 + after + Kegiatan 1 (-ing)", example: "I study after having dinner." },
+          { type: "Sebelum (Before)", pattern: "Kegiatan 1 + before + Kegiatan 2 (-ing)", example: "I pray before going to bed." },
+          { type: "Tanya (?)", pattern: "What do you do after...?", example: "What do you do after waking up?" }
+        ],
+        usage: [
+          { label: "After (Setelah)", en: "I go to school after having breakfast.", id: "Aku pergi ke sekolah setelah sarapan." },
+          { label: "Before (Sebelum)", en: "I brush my teeth before going to bed.", id: "Aku menggosok gigi sebelum tidur." },
+          { label: "Rutinitas", en: "She does homework after having lunch.", id: "Dia mengerjakan PR setelah makan siang." },
+          { label: "Tanya (?)", en: "Do you pray before eating dinner?", id: "Apakah kamu berdoa sebelum makan malam?" }
+        ],
+        readings: [
+          {
+            title: "Paragraph 1: My Morning Routine",
+            en: "Every morning, I take a bath and brush my teeth to stay clean and healthy. Then I get dressed in my neat school uniform. I pray before eating and have breakfast with my family. I go to school after having breakfast with a happy heart.",
+            id: "Setiap pagi, aku mandi dan menggosok gigi agar tetap bersih dan sehat. Lalu aku memakai seragam sekolahku yang rapi. Aku berdoa sebelum makan dan sarapan bersama keluargaku. Aku pergi ke sekolah setelah sarapan dengan hati yang gembira."
+          },
+          {
+            title: "Paragraph 2: Afternoon and Evening Activities",
+            en: "After school, I have lunch and take a short rest. In the afternoon, I play with friends kindly and never fight. Before having dinner, I do my homework and help parents tidy the table. After praying at night, I go to bed early.",
+            id: "Sepulang sekolah, aku makan siang dan beristirahat sebentar. Pada sore hari, aku bermain bersama teman dengan baik dan tidak pernah bertengkar. Sebelum makan malam, aku mengerjakan PR dan membantu orang tua merapikan meja. Setelah berdoa di malam hari, aku pergi tidur lebih awal."
+          }
+        ],
+        dialogue: [
+          { speaker: "Aisyah", avatar: "👧", en: "What do you do after waking up, Farhan?", id: "Apa yang kamu lakukan setelah bangun tidur, Farhan?" },
+          { speaker: "Farhan", avatar: "👦", en: "I pray Subuh, take a bath, and brush my teeth.", id: "Aku salat Subuh, mandi, dan menggosok gigi." },
+          { speaker: "Aisyah", avatar: "👧", en: "Do you have breakfast before going to school?", id: "Apakah kamu sarapan sebelum pergi ke sekolah?" },
+          { speaker: "Farhan", avatar: "👦", en: "Yes! Breakfast gives me energy to study.", id: "Ya! Sarapan memberiku energi untuk belajar." }
+        ],
+        builder: {
+          prompt: "Susun menjadi: 'Aku pergi ke sekolah'",
+          words: ["I", "go", "to", "school"],
+          answer: "I go to school"
+        },
+        quiz: [
+          { q: "What do you do after waking up?", opts: ["Sleep again", "Take a bath", "Go home", "Dinner"], ans: 1, exp: "Setelah bangun tidur di pagi hari, kita mandi (take a bath)." },
+          { q: "'Do homework' means...", opts: ["Bermain bola", "Sarapan", "Mengerjakan PR", "Pergi tidur"], ans: 2, exp: "'Do homework' artinya mengerjakan pekerjaan rumah (PR)." },
+          { q: "I ___ before eating and sleeping.", opts: ["pray", "run", "swim", "jump"], ans: 0, exp: "Kita berdoa (pray) sebelum makan dan tidur." },
+          { q: "We ___ at 9 o'clock at night.", opts: ["go to school", "have breakfast", "go to bed", "play football"], ans: 2, exp: "Pada jam 9 malam, kita pergi tidur (go to bed)." },
+          { q: "Menjaga kebersihan diri setiap pagi adalah wujud...", opts: ["Cinta kebersihan", "Malas", "Boros", "Acuh"], ans: 0, exp: "Mandi dan sikat gigi setiap hari menunjukkan cinta kebersihan diri." }
+        ]
+      },
+      {
+        id: 10,
+        theme: "theme-purple",
+        icon: "🌟",
+        title: "He Always Gets Up at 5 O'clock",
+        sub: "Adverbs of frequency (Kebiasaan baik)",
+        kbcValue: "Cinta Allah, Kebiasaan Baik & Ibadah",
+        kbcMessage: "Kebiasaan baik yang dilakukan setiap hari seperti bangun pagi, salat Subuh, membaca Al-Qur'an, dan berbagi makanan akan membuat hati kita tenang serta disayang Allah.",
+        vocab: [
+          { word: "Always", phonetic: "/olweis/", mean: "Selalu (100%)", emoji: "💯", ex: "He always gets up at five o'clock.", exId: "Dia selalu bangun pukul lima tepat." },
+          { word: "Usually", phonetic: "/yuzhuali/", mean: "Biasanya (80%)", emoji: "👍", ex: "She usually reads a book.", exId: "Dia biasanya membaca buku." },
+          { word: "Sometimes", phonetic: "/samtaims/", mean: "Kadang-kadang (50%)", emoji: "🤔", ex: "I sometimes play badminton.", exId: "Aku kadang-kadang bermain bulu tangkis." },
+          { word: "Never", phonetic: "/never/", mean: "Tidak pernah (0%)", emoji: "🚫", ex: "We never speak rudely.", exId: "Kami tidak pernah berkata kasar." },
+          { word: "Get up", phonetic: "/get ap/", mean: "Bangun tidur", emoji: "🌞", ex: "They get up early.", exId: "Mereka bangun lebih awal." },
+          { word: "Pray Subuh", phonetic: "/prei subuh/", mean: "Salat Subuh", emoji: "🕌", ex: "Ahmad always prays Subuh on time.", exId: "Ahmad selalu salat Subuh tepat waktu." },
+          { word: "Tidy up the bed", phonetic: "/taidi ap dhe bed/", mean: "Merapikan tempat tidur", emoji: "🛏️", ex: "Siti tidies up the bed every morning.", exId: "Siti merapikan tempat tidur setiap pagi." },
+          { word: "Read the Quran", phonetic: "/riid dhe kuran/", mean: "Membaca Al-Qur'an", emoji: "📖", ex: "We usually read the Quran after Maghrib.", exId: "Kami biasanya membaca Al-Qur'an setelah Magrib." },
+          { word: "Exercise", phonetic: "/eksersais/", mean: "Berolahraga", emoji: "🤸", ex: "He sometimes exercises in the park.", exId: "Dia kadang berolahraga di taman." },
+          { word: "Share food", phonetic: "/sher fud/", mean: "Berbagi makanan", emoji: "🍪", ex: "I always share food with my friends.", exId: "Aku selalu berbagi makanan dengan teman." },
+          { word: "Say thank you", phonetic: "/sei thengk yu/", mean: "Mengucapkan terima kasih", emoji: "🙏", ex: "We always say thank you.", exId: "Kami selalu mengucapkan terima kasih." },
+          { word: "Smile", phonetic: "/smail/", mean: "Tersenyum", emoji: "😊", ex: "Always smile to everyone!", exId: "Selalu tersenyum kepada semua orang!" }
+        ],
+        explanation: "Untuk subjek He / She, kata kerja ditambah -s atau -es (contoh: He gets up, She prays). Kata keterangan kebiasaan diletakkan sebelum kata kerja.",
+        grammar: [
+          { type: "I / You / We / They", pattern: "Subjek + always + Kata Kerja", example: "I always say thank you." },
+          { type: "He / She", pattern: "Subjek + always + Kata Kerja(-s/-es)", example: "He always gets up at 5." },
+          { type: "Negatif", pattern: "Subjek + never + Kata Kerja", example: "We never speak rudely." }
+        ],
+        usage: [
+          { label: "Always (100%)", en: "He always gets up at five o'clock.", id: "Dia selalu bangun pukul lima tepat." },
+          { label: "Usually (80%)", en: "She usually reads the Quran after Maghrib.", id: "Dia biasanya membaca Al-Qur'an setelah Magrib." },
+          { label: "Sometimes (50%)", en: "I sometimes exercise in the park.", id: "Aku kadang-kadang berolahraga di taman." },
+          { label: "Never (0%)", en: "We never forget to say thank you.", id: "Kami tidak pernah lupa mengucapkan terima kasih." }
+        ],
+        readings: [
+          {
+            title: "Paragraph 1: Ahmad's Good Habits",
+            en: "Ahmad is a kind and diligent boy. He always gets up at five o'clock to pray Subuh. After praying, he usually tidies up his bed by himself. He always smiles and greets his parents politely. Everyone in his family loves him.",
+            id: "Ahmad adalah anak laki-laki yang baik dan rajin. Dia selalu bangun pukul lima tepat untuk salat Subuh. Setelah salat, dia biasanya merapikan tempat tidurnya sendiri. Dia selalu tersenyum dan menyapa orang tuanya dengan sopan. Semua orang di keluarganya menyayanginya."
+          },
+          {
+            title: "Paragraph 2: Sharing Love at School",
+            en: "At school, Ahmad sometimes shares food with his friends during break time. He always says thank you when someone helps him. He never shouts or speaks rudely in class. In the evening, he usually reads the Quran with his sister.",
+            id: "Di sekolah, Ahmad kadang-kadang berbagi makanan dengan teman-temannya saat jam istirahat. Dia selalu mengucapkan terima kasih ketika seseorang membantunya. Dia tidak pernah berteriak atau berkata kasar di kelas. Pada petang hari, dia biasanya membaca Al-Qur'an bersama kakak perempuannya."
+          }
+        ],
+        dialogue: [
+          { speaker: "Dina", avatar: "👧", en: "What time does your brother get up?", id: "Jam berapa kakakmu bangun tidur?" },
+          { speaker: "Rafi", avatar: "👦", en: "He always gets up at five o'clock to pray Subuh.", id: "Dia selalu bangun pukul lima untuk salat Subuh." },
+          { speaker: "Dina", avatar: "👧", en: "Does he tidy up his bed?", id: "Apakah dia merapikan tempat tidurnya?" },
+          { speaker: "Rafi", avatar: "👦", en: "Yes! He usually tidies up his bed before breakfast.", id: "Ya! Dia biasanya merapikan tempat tidurnya sebelum sarapan." }
+        ],
+        builder: {
+          prompt: "Susun menjadi: 'Dia selalu bangun pagi'",
+          words: ["He", "always", "gets", "up", "early"],
+          answer: "He always gets up early"
+        },
+        quiz: [
+          { q: "What does 'Always' mean?", opts: ["Kadang-kadang", "Tidak pernah", "Selalu", "Jarang"], ans: 2, exp: "'Always' berarti selalu (100%)." },
+          { q: "He ___ gets up at 5 o'clock. (selalu)", opts: ["never", "always", "sometimes", "no"], ans: 1, exp: "Kata Bahasa Inggris untuk 'selalu' adalah 'always'." },
+          { q: "She never ___ to say thank you.", opts: ["forget", "forgets", "forgetting", "forgot"], ans: 1, exp: "Untuk subjek 'She', kata kerja ditambah '-s' menjadi 'forgets'." },
+          { q: "Which activity shows love for friends?", opts: ["Share food", "Be angry", "Never smile", "Shout"], ans: 0, exp: "Berbagi makanan (share food) menunjukkan rasa cinta kepada sesama." },
+          { q: "Bangun pagi dan salat Subuh termasuk...", opts: ["Kebiasaan baik", "Hal buruk", "Lupa waktu", "Malas"], ans: 0, exp: "Ibadah tepat waktu adalah kebiasaan baik (good habit)." }
+        ]
+      },
+      {
+        id: 11,
+        theme: "theme-amber",
+        icon: "🚌",
+        title: "How Do You Go to School?",
+        sub: "Alat transportasi (Modes of transportation)",
+        kbcValue: "Cinta Keselamatan & Ramah Lingkungan",
+        kbcMessage: "Berjalan kaki atau naik sepeda ke sekolah membuat tubuh sehat dan udara tetap bersih. Selalu berhati-hati di jalan, gunakan helm saat naik motor, dan patuhi rambu lalu lintas!",
+        vocab: [
+          { word: "Bicycle / Bike", phonetic: "/baisikel / baik/", mean: "Sepeda", emoji: "🚲", ex: "I go to school by bike.", exId: "Aku pergi ke sekolah naik sepeda." },
+          { word: "Motorcycle", phonetic: "/motorsikel/", mean: "Sepeda motor", emoji: "🏍️", ex: "Wear a helmet on a motorcycle.", exId: "Pakai helm saat naik motor." },
+          { word: "Car", phonetic: "/kar/", mean: "Mobil", emoji: "🚗", ex: "My uncle drives a blue car.", exId: "Pamanku menyetir mobil biru." },
+          { word: "Bus", phonetic: "/bas/", mean: "Bus", emoji: "🚌", ex: "We travel to the zoo by bus.", exId: "Kami pergi ke kebun binatang naik bus." },
+          { word: "Train", phonetic: "/trein/", mean: "Kereta api", emoji: "🚆", ex: "The train is very long and fast.", exId: "Kereta api sangat panjang dan cepat." },
+          { word: "Plane", phonetic: "/plein/", mean: "Pesawat terbang", emoji: "✈️", ex: "A plane flies in the sky.", exId: "Pesawat terbang di langit." },
+          { word: "Boat", phonetic: "/bout/", mean: "Perahu / kapal", emoji: "⛵", ex: "The boat sails on the river.", exId: "Perahu berlayar di sungai." },
+          { word: "Pedicab", phonetic: "/pedikab/", mean: "Becak", emoji: "🛺", ex: "My grandmother rides a pedicab.", exId: "Nenekku naik becak." },
+          { word: "On foot", phonetic: "/on fut/", mean: "Berjalan kaki", emoji: "🚶", ex: "I go to school on foot.", exId: "Aku pergi ke sekolah dengan berjalan kaki." },
+          { word: "School bus", phonetic: "/skul bas/", mean: "Bus sekolah", emoji: "🚐", ex: "They wait for the school bus.", exId: "Mereka menunggu bus sekolah." },
+          { word: "Helmet", phonetic: "/helmet/", mean: "Helm pelindung", emoji: "⛑️", ex: "Always wear a helmet for safety.", exId: "Selalu pakai helm demi keselamatan." },
+          { word: "Road", phonetic: "/roud/", mean: "Jalan raya", emoji: "🛣️", ex: "Be careful on the road.", exId: "Berhati-hatilah di jalan raya." }
+        ],
+        explanation: "Gunakan kata 'by' untuk kendaraan (by bus, by bike, by car, by train). Khusus untuk berjalan kaki gunakan 'on foot'.",
+        grammar: [
+          { type: "Bertanya (?)", pattern: "How do you go to + [tempat]?", example: "How do you go to school?" },
+          { type: "Naik Kendaraan", pattern: "I go to [tempat] + by + [kendaraan]", example: "I go to school by bus." },
+          { type: "Jalan Kaki", pattern: "I go to [tempat] + on foot", example: "I go to school on foot." }
+        ],
+        usage: [
+          { label: "Tanya (?)", en: "How do you go to school every morning?", id: "Bagaimana kamu pergi ke sekolah setiap pagi?" },
+          { label: "Jalan Kaki", en: "I go to school on foot with my neighbor.", id: "Aku pergi ke sekolah jalan kaki bersama tetanggaku." },
+          { label: "Naik Bus", en: "They go to the museum by bus.", id: "Mereka pergi ke museum naik bus." },
+          { label: "Keselamatan", en: "My father always wears a helmet on a motorcycle.", id: "Ayahku selalu memakai helm saat naik motor." }
+        ],
+        readings: [
+          {
+            title: "Paragraph 1: Different Ways to School",
+            en: "My friends come to school in different ways. Siti goes to school by school bus. Budi goes to school by motorcycle with his father, and he wears a helmet. I go to school on foot because my house is very near.",
+            id: "Teman-temanku datang ke sekolah dengan cara yang berbeda. Siti pergi ke sekolah naik bus sekolah. Budi pergi ke sekolah naik motor bersama ayahnya, dan dia memakai helm. Aku pergi ke sekolah dengan berjalan kaki karena rumahku sangat dekat."
+          },
+          {
+            title: "Paragraph 2: Visiting Grandma by Train",
+            en: "On holiday, my family visits grandma in the village. We travel by train because it is fast and comfortable. From the station, we sometimes take a pedicab. Being polite to the driver and staying careful on the road shows love to others.",
+            id: "Pada hari libur, keluargaku mengunjungi nenek di desa. Kami bepergian naik kereta api karena cepat dan nyaman. Dari stasiun, kami kadang-kadang naik becak. Bersikap sopan kepada pengemudi dan berhati-hati di jalan menunjukkan rasa cinta kepada sesama."
+          }
+        ],
+        dialogue: [
+          { speaker: "Ahmad", avatar: "👦", en: "How do you go to school, Siti?", id: "Bagaimana kamu pergi ke sekolah, Siti?" },
+          { speaker: "Siti", avatar: "👧", en: "I go to school by school bus. How about you?", id: "Aku pergi naik bus sekolah. Bagaimana denganmu?" },
+          { speaker: "Ahmad", avatar: "👦", en: "I go on foot because my house is near.", id: "Aku berjalan kaki karena rumahku dekat." },
+          { speaker: "Siti", avatar: "👧", en: "That is great! Walking is healthy and eco-friendly.", id: "Bagus sekali! Berjalan kaki itu sehat dan ramah lingkungan." }
+        ],
+        builder: {
+          prompt: "Susun menjadi: 'Aku pergi naik bus'",
+          words: ["I", "go", "by", "bus"],
+          answer: "I go by bus"
+        },
+        quiz: [
+          { q: "How do you say 'berjalan kaki'?", opts: ["By foot", "On foot", "By car", "In walk"], ans: 1, exp: "Berjalan kaki menggunakan preposisi 'on', yaitu 'on foot'." },
+          { q: "Which vehicle flies in the sky?", opts: ["Train", "Boat", "Plane", "Bus"], ans: 2, exp: "Pesawat terbang (plane) terbang di langit." },
+          { q: "Always wear a ___ when riding a motorcycle.", opts: ["Helmet", "Book", "Plate", "Pillow"], ans: 0, exp: "Helm (helmet) melindungi kepala saat naik motor." },
+          { q: "I go to school ___ train.", opts: ["on", "in", "by", "at"], ans: 2, exp: "Gunakan 'by' untuk alat transportasi." },
+          { q: "Saat di jalan raya kita harus mengutamakan...", opts: ["Cepat-cepatan", "Keselamatan", "Bising", "Main hp"], ans: 1, exp: "Keselamatan di jalan adalah wujud cinta pada diri dan orang lain." }
+        ]
+      },
+      {
+        id: 12,
+        theme: "theme-pink",
+        icon: "🚲",
+        title: "He Goes to School by Bike",
+        sub: "Transportasi, waktu & rutinitas",
+        kbcValue: "Cinta Kesehatan, Keselamatan & Berbagi",
+        kbcMessage: "Berangkat bersama teman dengan senyuman, mematuhi lampu lalu lintas, dan saling mengingatkan untuk berhati-hati membuat perjalanan penuh berkah dan kegembiraan.",
+        vocab: [
+          { word: "Go by", phonetic: "/gou bai/", mean: "Pergi dengan / naik", emoji: "🚀", ex: "He goes to school by bike.", exId: "Dia pergi ke sekolah naik sepeda." },
+          { word: "Ride a bike", phonetic: "/raid e baik/", mean: "Mengendarai sepeda", emoji: "🚴", ex: "I ride a bike every Sunday.", exId: "Aku bersepeda setiap hari Minggu." },
+          { word: "Drive a car", phonetic: "/draiv e kar/", mean: "Menyetir mobil", emoji: "🚘", ex: "My father can drive a car.", exId: "Ayahku bisa menyetir mobil." },
+          { word: "Walk", phonetic: "/wok/", mean: "Berjalan", emoji: "🚶‍♀️", ex: "We walk together carefully.", exId: "Kami berjalan bersama dengan hati-hati." },
+          { word: "Take a bus", phonetic: "/teik e bas/", mean: "Naik bus", emoji: "🚌", ex: "She takes a bus to the city.", exId: "Dia naik bus ke kota." },
+          { word: "Safe", phonetic: "/seif/", mean: "Aman", emoji: "🛡️", ex: "Stay safe on the street!", exId: "Tetap aman di jalan!" },
+          { word: "Careful", phonetic: "/kerful/", mean: "Berhati-hati", emoji: "👀", ex: "Be careful when crossing the road.", exId: "Hati-hati saat menyeberang jalan." },
+          { word: "Wear a helmet", phonetic: "/wer e helmet/", mean: "Memakai helm", emoji: "🪖", ex: "He always wears a helmet.", exId: "Dia selalu memakai helm." },
+          { word: "Cross the street", phonetic: "/kros dhe striit/", mean: "Menyeberang jalan", emoji: "🚸", ex: "Look left and right to cross the street.", exId: "Tengok kiri dan kanan saat menyeberang." },
+          { word: "Traffic light", phonetic: "/trefik lait/", mean: "Lampu lalu lintas", emoji: "🚦", ex: "Red light means stop!", exId: "Lampu merah artinya berhenti!" },
+          { word: "Arrive", phonetic: "/eraiv/", mean: "Tiba / sampai", emoji: "🏫", ex: "We arrive at school on time.", exId: "Kami tiba di sekolah tepat waktu." },
+          { word: "On time", phonetic: "/on taim/", mean: "Tepat waktu", emoji: "🎯", ex: "She arrives on time every day.", exId: "Dia tiba tepat waktu setiap hari." }
+        ],
+        explanation: "Untuk subjek He / She, kata 'go' berubah menjadi 'goes' (contoh: He goes to school by bike). Selalu patuhi traffic light (lampu lalu lintas) agar tetap aman (safe).",
+        grammar: [
+          { type: "I / You / We / They", pattern: "Subjek + go to school by + [kendaraan]", example: "They go to school by bus." },
+          { type: "He / She", pattern: "Subjek + goes to school by + [kendaraan]", example: "He goes to school by bike." },
+          { type: "Tanya (?)", pattern: "How does he go to school?", example: "He goes to school by bike." }
+        ],
+        usage: [
+          { label: "He / She (Goes)", en: "He goes to school by bike at half past six.", id: "Dia pergi ke sekolah naik sepeda pukul setengah tujuh." },
+          { label: "Rutinitas + Waktu", en: "She takes a bus and always arrives on time.", id: "Dia naik bus dan selalu tiba tepat waktu." },
+          { label: "Tanya (?)", en: "How does your sister go to school?", id: "Bagaimana kakak perempuanmu pergi ke sekolah?" },
+          { label: "Keselamatan", en: "Wait for the green traffic light to cross the street.", id: "Tunggu lampu lalu lintas hijau untuk menyeberang." }
+        ],
+        readings: [
+          {
+            title: "Paragraph 1: Budi Rides Safely to School",
+            en: "Budi always wakes up early and has breakfast before school. At half past six, he goes to school by bike. He always wears a helmet and stops when the traffic light is red. He is very careful so he can arrive at school safe and on time.",
+            id: "Budi selalu bangun lebih awal dan sarapan sebelum sekolah. Pada pukul setengah tujuh, dia pergi ke sekolah naik sepeda. Dia selalu memakai helm dan berhenti saat lampu lalu lintas berwarna merah. Dia sangat berhati-hati sehingga bisa tiba di sekolah dengan aman dan tepat waktu."
+          },
+          {
+            title: "Paragraph 2: Going Together with Kindness",
+            en: "Rina usually walks to school with her little brother. Before they cross the street, Rina holds his hand and looks left and right. They always smile and remind each other to be careful. Helping younger siblings on the road is a beautiful act of love.",
+            id: "Rina biasanya berjalan kaki ke sekolah bersama adik laki-lakinya. Sebelum menyeberang jalan, Rina menggandeng tangannya dan menengok ke kiri dan kanan. Mereka selalu tersenyum dan saling mengingatkan untuk berhati-hati. Membantu adik di jalan adalah perbuatan cinta yang indah."
+          }
+        ],
+        dialogue: [
+          { speaker: "Rina", avatar: "👧", en: "Look at Budi! He goes to school by bike.", id: "Lihat Budi! Dia pergi ke sekolah naik sepeda." },
+          { speaker: "Budi", avatar: "👦", en: "Hello Rina! Yes, I always wear a helmet and stay careful.", id: "Halo Rina! Ya, aku selalu memakai helm dan berhati-hati." },
+          { speaker: "Rina", avatar: "👧", en: "Great! Let us wait for the green traffic light to cross.", id: "Hebat! Ayo tunggu lampu hijau untuk menyeberang." },
+          { speaker: "Budi", avatar: "👦", en: "Okay, safety first so we arrive on time!", id: "Baik, utamakan keselamatan agar kita sampai tepat waktu!" }
+        ],
+        builder: {
+          prompt: "Susun menjadi: 'Dia pergi naik sepeda'",
+          words: ["He", "goes", "by", "bike"],
+          answer: "He goes by bike"
+        },
+        quiz: [
+          { q: "He ___ to school by bike.", opts: ["go", "goes", "going", "gone"], ans: 1, exp: "Untuk subjek 'He/She', kata kerja 'go' menjadi 'goes'." },
+          { q: "What does 'Cross the street' mean?", opts: ["Menyeberang jalan", "Menyetir mobil", "Memakai helm", "Tiba di sekolah"], ans: 0, exp: "'Cross the street' artinya menyeberang jalan." },
+          { q: "Red traffic light means...", opts: ["Go", "Stop", "Run", "Jump"], ans: 1, exp: "Lampu merah artinya berhenti (stop)." },
+          { q: "To stay safe on a bike, we should...", opts: ["Be careless", "Wear a helmet", "Close eyes", "Go too fast"], ans: 1, exp: "Memakai helm membantu menjaga keselamatan saat bersepeda." },
+          { q: "Saling mengingatkan untuk berhati-hati di jalan adalah wujud...", opts: ["Cinta dan peduli sesama", "Iri hati", "Sombong", "Acuh"], ans: 0, exp: "Peduli keselamatan teman adalah wujud cinta sesama (KBC)." }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       STATE & STORAGE
+       ===================================================================== */
+    var STORAGE_KEY = "english_with_love_kbc_v3";
+    var appState = loadState();
+    var currentUnit = null;
+    var currentTab = "vocab";
+    var matchTarget = null;
+    var matchOptions = [];
+    var builderChosen = [];
+    var quizState = { index: 0, score: 0, answered: false, chosen: -1 };
+    var toastTimer = null;
+
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.stars === "number" && parsed.unitScores) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return { stars: 0, unitScores: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      updateProgressUI();
+    }
+
+    function showToast(text) {
+      var el = document.getElementById("toast");
+      el.textContent = text;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.add("hidden");
+      }, 2500);
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Browser ini belum mendukung suara otomatis.");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = 0.85;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =====================================================================
+       RENDER HOME & PROGRESS
+       ===================================================================== */
+    function updateProgressUI() {
+      document.getElementById("total-stars").textContent = String(appState.stars);
+      var completed = 0;
+      for (var i = 0; i < UNITS.length; i++) {
+        var sc = appState.unitScores[UNITS[i].id];
+        if (typeof sc === "number" && sc >= 3) completed++;
+      }
+      document.getElementById("overall-progress-text").textContent = completed + " / " + UNITS.length + " Unit";
+      document.getElementById("overall-progress-bar").style.width = ((completed / UNITS.length) * 100) + "%";
+    }
+
+    function renderHome() {
+      updateProgressUI();
+      var grid = document.getElementById("units-grid");
+      grid.innerHTML = "";
+
+      for (var i = 0; i < UNITS.length; i++) {
+        (function (unit) {
+          var score = appState.unitScores[unit.id];
+          var hasScore = typeof score === "number";
+
+          var card = document.createElement("div");
+          card.className = "unit-card " + unit.theme;
+
+          card.innerHTML =
+            '<div class="unit-top">' +
+              '<div class="unit-emoji">' + unit.icon + '</div>' +
+              '<div class="unit-badges">' +
+                '<span class="mini-badge">12 Kata</span>' +
+                '<span class="mini-badge ' + (hasScore && score >= 3 ? "done" : "") + '">' +
+                  (hasScore ? "⭐ " + score + "/5" : "⭐ Belum") +
+                '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<span class="unit-num">Unit ' + unit.id + '</span>' +
+              '<h4 class="unit-title">' + escapeHtml(unit.title) + '</h4>' +
+              '<p class="unit-sub">' + escapeHtml(unit.sub) + '</p>' +
+            '</div>' +
+            '<div class="unit-kbc">💖 ' + escapeHtml(unit.kbcValue) + '</div>' +
+            '<button type="button" class="btn-open-unit">Buka Unit ' + unit.id + ' →</button>';
+
+          card.querySelector(".btn-open-unit").addEventListener("click", function () {
+            openUnit(unit.id);
+          });
+          grid.appendChild(card);
+        })(UNITS[i]);
+      }
+    }
+
+    /* =====================================================================
+       NAVIGATION
+       ===================================================================== */
+    function goHome() {
+      currentUnit = null;
+      document.getElementById("unit-view").classList.add("hidden");
+      document.getElementById("home-view").classList.remove("hidden");
+      renderHome();
+      window.scrollTo(0, 0);
+    }
+
+    function openUnit(unitId) {
+      for (var i = 0; i < UNITS.length; i++) {
+        if (UNITS[i].id === unitId) {
+          currentUnit = UNITS[i];
+          break;
+        }
+      }
+      if (!currentUnit) return;
+
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("unit-view").classList.remove("hidden");
+
+      var header = document.getElementById("unit-header");
+      header.className = "unit-header " + currentUnit.theme;
+      document.getElementById("unit-icon").textContent = currentUnit.icon;
+      document.getElementById("unit-badge").textContent = "UNIT " + currentUnit.id;
+      document.getElementById("unit-title").textContent = currentUnit.title;
+      document.getElementById("unit-sub").textContent = currentUnit.sub;
+
+      var best = appState.unitScores[currentUnit.id] || 0;
+      document.getElementById("unit-score-pill").textContent = "⭐ Skor Kuis: " + best + "/5";
+
+      switchTab("vocab");
+      window.scrollTo(0, 0);
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      var btns = document.querySelectorAll(".tab-btn");
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute("data-tab") === tabName) {
+          btns[i].classList.add("active");
+        } else {
+          btns[i].classList.remove("active");
+        }
+      }
+
+      var container = document.getElementById("tab-content");
+      if (tabName === "vocab") {
+        renderVocabTab(container);
+      } else if (tabName === "material") {
+        renderMaterialTab(container);
+      } else if (tabName === "games") {
+        setupMatchGame();
+        builderChosen = [];
+        renderGamesTab(container);
+      } else if (tabName === "quiz") {
+        quizState = { index: 0, score: 0, answered: false, chosen: -1 };
+        renderQuizTab(container);
+      }
+    }
+
+    /* =====================================================================
+       TAB 1: KOSAKATA (12 FLIP CARDS)
+       ===================================================================== */
+    function renderVocabTab(container) {
+      container.innerHTML =
+        '<div class="tip-box">💡 Klik kartu untuk membalik & melihat arti + contoh kalimat, atau tekan tombol <b>🔊 Suara</b>!</div>' +
+        '<div class="flash-grid" id="flash-grid"></div>';
+
+      var grid = document.getElementById("flash-grid");
+      for (var i = 0; i < currentUnit.vocab.length; i++) {
+        (function (item) {
+          var card = document.createElement("div");
+          card.className = "flip-card";
+
+          card.innerHTML =
+            '<div class="flip-inner">' +
+              '<div class="flip-face">' +
+                '<div class="card-emoji">' + item.emoji + '</div>' +
+                '<h4 class="card-word">' + escapeHtml(item.word) + '</h4>' +
+                '<span class="card-phonetic">' + escapeHtml(item.phonetic) + '</span>' +
+                '<button type="button" class="btn-sound btn-speak-word">🔊 Suara</button>' +
+              '</div>' +
+              '<div class="flip-face flip-back">' +
+                '<h4 class="card-mean">' + escapeHtml(item.mean) + '</h4>' +
+                '<p class="card-ex">"' + escapeHtml(item.ex) + '"</p>' +
+                '<p style="margin:0; font-size:11px; color:#475569; font-weight:600;">' + escapeHtml(item.exId) + '</p>' +
+                '<button type="button" class="btn-sound btn-speak-ex">🔊 Kalimat</button>' +
+              '</div>' +
+            '</div>';
+
+          card.addEventListener("click", function () {
+            card.classList.toggle("flipped");
+          });
+          card.querySelector(".btn-speak-word").addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            speakText(item.word);
+          });
+          card.querySelector(".btn-speak-ex").addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            speakText(item.ex);
+          });
+
+          grid.appendChild(card);
+        })(currentUnit.vocab[i]);
+      }
+    }
+
+    /* =====================================================================
+       TAB 2: MATERI, PRAKTEK PENGGUNAAN, PARAGRAF SEDERHANA, DIALOG & KBC
+       ===================================================================== */
+    function renderMaterialTab(container) {
+      var rowsHtml = "";
+      for (var i = 0; i < currentUnit.grammar.length; i++) {
+        var g = currentUnit.grammar[i];
+        rowsHtml +=
+          "<tr>" +
+            "<td style='font-weight:800; color:#0369a1;'>" + escapeHtml(g.type) + "</td>" +
+            "<td>" + escapeHtml(g.pattern) + "</td>" +
+            "<td style='font-style:italic;'>" + escapeHtml(g.example) + "</td>" +
+          "</tr>";
+      }
+
+      container.innerHTML =
+        '<!-- 1. Ringkasan Materi & Grammar Mini -->' +
+        '<div class="panel" style="border-color:#bae6fd;">' +
+          '<h3>📘 1. Ringkasan Materi & Grammar Mini</h3>' +
+          '<p style="margin:0; font-size:14px; font-weight:600; color:#334155; line-height:1.55;">' + escapeHtml(currentUnit.explanation) + '</p>' +
+          '<div class="grammar-table-wrap">' +
+            '<table class="grammar">' +
+              '<thead><tr><th>Pola</th><th>Rumus Sederhana</th><th>Contoh Kalimat</th></tr></thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</div>' +
+
+        '<!-- 2. Praktek Penggunaan (Practical Usage) -->' +
+        '<div class="panel" style="border-color:#86efac;">' +
+          '<h3>✨ 2. Praktek Penggunaan (Practical Usage)</h3>' +
+          '<p class="panel-sub">Coba dengarkan dan tirukan kalimat penerapan di bawah ini agar makin lancar!</p>' +
+          '<div id="usage-grid" class="usage-grid"></div>' +
+        '</div>' +
+
+        '<!-- 3. Paragraf Sederhana (Reading Practice) -->' +
+        '<div class="panel" style="border-color:#fcd34d;">' +
+          '<h3>📖 3. Paragraf Sederhana (Reading Practice)</h3>' +
+          '<p class="panel-sub">Baca ceritanya pelan-pelan, klik <b>Dengarkan</b> untuk menyimak pelafalannya, lalu klik <b>Lihat Terjemahan</b> jika ingin mengecek artinya.</p>' +
+          '<div id="reading-list"></div>' +
+        '</div>' +
+
+        '<!-- 4. Contoh Dialog Interaktif -->' +
+        '<div class="panel" style="border-color:#c7d2fe;">' +
+          '<h3>💬 4. Contoh Dialog Interaktif (Short Conversation)</h3>' +
+          '<div id="dialogue-list"></div>' +
+        '</div>' +
+
+        '<!-- 5. Pesan Cinta (KBC) -->' +
+        '<div class="kbc-box">' +
+          '<div style="font-size:48px; background:#fff; width:76px; height:76px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; border:3px solid #fbcfe8;">💖</div>' +
+          '<div>' +
+            '<span style="display:inline-block; background:#fce7f3; color:#be185d; font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:6px;">5. Pesan Cinta (KBC) • ' + escapeHtml(currentUnit.kbcValue) + '</span>' +
+            '<p style="margin:0; font-size:14px; font-weight:700; color:#334155; line-height:1.5;">' + escapeHtml(currentUnit.kbcMessage) + '</p>' +
+          '</div>' +
+        '</div>';
+
+      // Render Praktek Penggunaan
+      var usageGrid = document.getElementById("usage-grid");
+      for (var u = 0; u < currentUnit.usage.length; u++) {
+        (function (item) {
+          var card = document.createElement("div");
+          card.className = "usage-card";
+          card.innerHTML =
+            '<div>' +
+              '<span class="usage-label">' + escapeHtml(item.label) + '</span>' +
+              '<p class="usage-en">' + escapeHtml(item.en) + '</p>' +
+              '<p class="usage-id">' + escapeHtml(item.id) + '</p>' +
+            '</div>' +
+            '<div><button type="button" class="btn-sound">🔊 Dengarkan</button></div>';
+          card.querySelector("button").addEventListener("click", function () {
+            speakText(item.en);
+          });
+          usageGrid.appendChild(card);
+        })(currentUnit.usage[u]);
+      }
+
+      // Render Paragraf Sederhana (Reading Practice)
+      var readingList = document.getElementById("reading-list");
+      for (var r = 0; r < currentUnit.readings.length; r++) {
+        (function (item) {
+          var box = document.createElement("div");
+          box.className = "reading-card";
+          box.innerHTML =
+            '<div class="reading-head">' +
+              '<h4 class="reading-title">' + escapeHtml(item.title) + '</h4>' +
+            '</div>' +
+            '<p class="reading-en">' + escapeHtml(item.en) + '</p>' +
+            '<div class="reading-actions">' +
+              '<button type="button" class="btn-listen">🔊 Dengarkan</button>' +
+              '<button type="button" class="btn-toggle-tr">👁️ Lihat Terjemahan</button>' +
+            '</div>' +
+            '<div class="reading-tr hidden"><b>Arti:</b> ' + escapeHtml(item.id) + '</div>';
+
+          var trBox = box.querySelector(".reading-tr");
+          var toggleBtn = box.querySelector(".btn-toggle-tr");
+
+          box.querySelector(".btn-listen").addEventListener("click", function () {
+            speakText(item.en);
+          });
+          toggleBtn.addEventListener("click", function () {
+            var isHidden = trBox.classList.contains("hidden");
+            if (isHidden) {
+              trBox.classList.remove("hidden");
+              toggleBtn.textContent = "🙈 Sembunyikan Terjemahan";
+            } else {
+              trBox.classList.add("hidden");
+              toggleBtn.textContent = "👁️ Lihat Terjemahan";
+            }
+          });
+
+          readingList.appendChild(box);
+        })(currentUnit.readings[r]);
+      }
+
+      // Render Dialog Interaktif
+      var list = document.getElementById("dialogue-list");
+      for (var j = 0; j < currentUnit.dialogue.length; j++) {
+        (function (d) {
+          var row = document.createElement("div");
+          row.className = "dialogue-row";
+          row.innerHTML =
+            '<div class="dialogue-avatar">' + d.avatar + '</div>' +
+            '<div class="dialogue-body">' +
+              '<div class="dialogue-speaker">' + escapeHtml(d.speaker) + '</div>' +
+              '<p class="dialogue-en">' + escapeHtml(d.en) + '</p>' +
+              '<p class="dialogue-id">' + escapeHtml(d.id) + '</p>' +
+            '</div>' +
+            '<button type="button" class="btn-sound">🔊</button>';
+          row.querySelector("button").addEventListener("click", function () {
+            speakText(d.en);
+          });
+          list.appendChild(row);
+        })(currentUnit.dialogue[j]);
+      }
+    }
+
+    /* =====================================================================
+       TAB 3: MINI-GAMES (TEBAK GAMBAR & SUSUN KALIMAT)
+       ===================================================================== */
+    function setupMatchGame() {
+      var vocab = currentUnit.vocab;
+      var targetIdx = Math.floor(Math.random() * vocab.length);
+      matchTarget = vocab[targetIdx];
+      matchOptions = [matchTarget];
+
+      var guard = 0;
+      while (matchOptions.length < 4 && guard < 50) {
+        guard++;
+        var candidate = vocab[Math.floor(Math.random() * vocab.length)];
+        var exists = false;
+        for (var i = 0; i < matchOptions.length; i++) {
+          if (matchOptions[i].word === candidate.word) exists = true;
+        }
+        if (!exists) matchOptions.push(candidate);
+      }
+
+      matchOptions.sort(function () { return Math.random() - 0.5; });
+    }
+
+    function renderGamesTab(container) {
+      var b = currentUnit.builder;
+      container.innerHTML =
+        '<div class="panel" style="border-color:#fcd34d;">' +
+          '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">' +
+            '<h3 style="margin:0;">🎯 Game 1: Tebak Gambar dari Suara</h3>' +
+            '<button type="button" id="btn-play-match" class="btn-primary" style="background:#f59e0b;">🔊 Putar Suara Kata</button>' +
+          '</div>' +
+          '<p style="margin:10px 0 0; font-size:13px; font-weight:700; color:#475569; text-align:center; background:#fffbeb; padding:8px; border-radius:12px; border:1px solid #fde68a;">' +
+            'Pilih gambar yang tepat untuk kata: <strong style="color:#b45309; font-size:15px;">"' + escapeHtml(matchTarget.word) + '"</strong>' +
+          '</p>' +
+          '<div id="match-grid" class="match-grid"></div>' +
+        '</div>' +
+
+        '<div class="panel" style="border-color:#7dd3fc;">' +
+          '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">' +
+            '<h3 style="margin:0;">🧩 Game 2: Susun Kalimat</h3>' +
+            '<button type="button" id="btn-reset-builder" class="btn-secondary">🔄 Ulangi</button>' +
+          '</div>' +
+          '<p style="margin:8px 0 0; font-size:13px; font-weight:700; color:#334155;">' + escapeHtml(b.prompt) + '</p>' +
+          '<div id="builder-slot" class="builder-slot"></div>' +
+          '<div id="word-bank" class="word-bank"></div>' +
+          '<div style="text-align:center;">' +
+            '<button type="button" id="btn-check-builder" class="btn-primary">✅ Cek Jawaban</button>' +
+          '</div>' +
+        '</div>';
+
+      document.getElementById("btn-play-match").addEventListener("click", function () {
+        speakText(matchTarget.word);
+      });
+
+      var mGrid = document.getElementById("match-grid");
+      for (var i = 0; i < matchOptions.length; i++) {
+        (function (opt) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "match-opt";
+          btn.innerHTML = '<span style="font-size:44px;">' + opt.emoji + '</span><span>' + escapeHtml(opt.mean) + '</span>';
+          btn.addEventListener("click", function () {
+            if (opt.word === matchTarget.word) {
+              appState.stars += 1;
+              saveState();
+              speakText("Great job!");
+              showToast("🎉 Hebat! Jawabanmu benar (+1 Bintang)");
+              setupMatchGame();
+              renderGamesTab(container);
+            } else {
+              speakText("Try again!");
+              showToast("💪 Belum tepat, coba dengarkan & pilih lagi ya!");
+            }
+          });
+          mGrid.appendChild(btn);
+        })(matchOptions[i]);
+      }
+
+      var slot = document.getElementById("builder-slot");
+      if (builderChosen.length === 0) {
+        slot.innerHTML = '<span style="font-size:12px; font-weight:700; color:#0284c7;">Klik kata di bawah untuk menyusun kalimat...</span>';
+      } else {
+        for (var j = 0; j < builderChosen.length; j++) {
+          (function (pos, item) {
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "chip selected";
+            chip.textContent = item.word;
+            chip.addEventListener("click", function () {
+              builderChosen.splice(pos, 1);
+              renderGamesTab(container);
+            });
+            slot.appendChild(chip);
+          })(j, builderChosen[j]);
+        }
+      }
+
+      var bank = document.getElementById("word-bank");
+      for (var k = 0; k < b.words.length; k++) {
+        (function (idx, word) {
+          var used = false;
+          for (var c = 0; c < builderChosen.length; c++) {
+            if (builderChosen[c].idx === idx) used = true;
+          }
+          if (used) return;
+          var chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip";
+          chip.textContent = word;
+          chip.addEventListener("click", function () {
+            builderChosen.push({ idx: idx, word: word });
+            speakText(word);
+            renderGamesTab(container);
+          });
+          bank.appendChild(chip);
+        })(k, b.words[k]);
+      }
+
+      document.getElementById("btn-reset-builder").addEventListener("click", function () {
+        builderChosen = [];
+        renderGamesTab(container);
+      });
+
+      document.getElementById("btn-check-builder").addEventListener("click", function () {
+        var resultWords = [];
+        for (var r = 0; r < builderChosen.length; r++) {
+          resultWords.push(builderChosen[r].word);
+        }
+        var sentence = resultWords.join(" ");
+        if (sentence === b.answer) {
+          appState.stars += 2;
+          saveState();
+          speakText(sentence);
+          showToast("🌟 Sempurna! Kalimatmu benar (+2 Bintang)");
+          builderChosen = [];
+          renderGamesTab(container);
+        } else {
+          showToast("🤔 Urutannya belum tepat, ayo coba susun lagi!");
+        }
+      });
+    }
+
+    /* =====================================================================
+       TAB 4: KUIS (5 SOAL PILIHAN GANDA)
+       ===================================================================== */
+    function renderQuizTab(container) {
+      var quiz = currentUnit.quiz;
+      var total = quiz.length;
+
+      if (quizState.index >= total) {
+        var prevBest = appState.unitScores[currentUnit.id] || 0;
+        if (quizState.score > prevBest) {
+          appState.stars += (quizState.score - prevBest);
+          appState.unitScores[currentUnit.id] = quizState.score;
+          saveState();
+        }
+        document.getElementById("unit-score-pill").textContent = "⭐ Skor Kuis: " + (appState.unitScores[currentUnit.id] || 0) + "/5";
+
+        container.innerHTML =
+          '<div class="panel" style="border-color:#fcd34d; text-align:center; padding:30px 20px;">' +
+            '<div style="font-size:64px;">🏆</div>' +
+            '<h3 style="font-size:24px; margin:8px 0;">Kuis Selesai!</h3>' +
+            '<p style="font-size:18px; font-weight:800; color:#b45309; margin:6px 0;">Skor Kamu: ' + quizState.score + ' / ' + total + '</p>' +
+            '<p style="font-size:14px; font-weight:700; color:#047857; margin:10px 0 18px;">' +
+              (quizState.score >= 4 ? "Hebat sekali! Kamu anak rajin dan cerdas!" : "Tetap semangat belajar ya, ulangi kuis untuk skor lebih tinggi!") +
+            '</p>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">' +
+              '<button type="button" id="btn-retry-quiz" class="btn-primary" style="background:#f59e0b;">🔄 Ulangi Kuis</button>' +
+              '<button type="button" id="btn-quiz-home" class="btn-primary" style="background:#0ea5e9;">🏠 Kembali ke Beranda</button>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById("btn-retry-quiz").addEventListener("click", function () {
+          switchTab("quiz");
+        });
+        document.getElementById("btn-quiz-home").addEventListener("click", function () {
+          goHome();
+        });
+        return;
+      }
+
+      var qItem = quiz[quizState.index];
+      var letters = ["A", "B", "C", "D"];
+
+      container.innerHTML =
+        '<div class="panel" style="border-color:#d8b4fe;">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">' +
+            '<span style="font-size:12px; font-weight:800; background:#f3e8ff; color:#7e22ce; padding:4px 10px; border-radius:999px;">Soal ' + (quizState.index + 1) + ' dari ' + total + '</span>' +
+            '<span style="font-size:13px; font-weight:800; color:#b45309;">⭐ Benar: ' + quizState.score + '</span>' +
+          '</div>' +
+          '<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">' +
+            '<h3 style="margin:0; font-size:19px;">' + escapeHtml(qItem.q) + '</h3>' +
+            '<button type="button" id="btn-speak-q" class="btn-sound" style="flex-shrink:0;">🔊</button>' +
+          '</div>' +
+          '<div id="quiz-opts" class="quiz-opts"></div>' +
+          '<div id="quiz-feedback"></div>' +
+        '</div>';
+
+      document.getElementById("btn-speak-q").addEventListener("click", function () {
+        speakText(qItem.q);
+      });
+
+      var optsEl = document.getElementById("quiz-opts");
+      for (var i = 0; i < qItem.opts.length; i++) {
+        (function (idx, text) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          if (quizState.answered) {
+            if (idx === qItem.ans) btn.classList.add("correct");
+            else if (idx === quizState.chosen) btn.classList.add("wrong");
+          }
+          btn.innerHTML = '<span class="quiz-letter">' + letters[idx] + '</span><span>' + escapeHtml(text) + '</span>';
+          btn.addEventListener("click", function () {
+            if (quizState.answered) return;
+            quizState.answered = true;
+            quizState.chosen = idx;
+            if (idx === qItem.ans) {
+              quizState.score += 1;
+              speakText("Correct!");
+            } else {
+              speakText("Good try!");
+            }
+            renderQuizTab(container);
+          });
+          optsEl.appendChild(btn);
+        })(i, qItem.opts[i]);
+      }
+
+      if (quizState.answered) {
+        var isRight = quizState.chosen === qItem.ans;
+        var fb = document.getElementById("quiz-feedback");
+        fb.innerHTML =
+          '<div class="feedback-box ' + (isRight ? "ok" : "no") + '">' +
+            (isRight ? "✅ Benar! " : "❌ Belum tepat. ") + escapeHtml(qItem.exp) +
+          '</div>' +
+          '<div style="text-align:right; margin-top:12px;">' +
+            '<button type="button" id="btn-next-q" class="btn-primary">' + (quizState.index + 1 < total ? "Soal Berikutnya →" : "Lihat Skor Akhir →") + '</button>' +
+          '</div>';
+        document.getElementById("btn-next-q").addEventListener("click", function () {
+          quizState.index += 1;
+          quizState.answered = false;
+          quizState.chosen = -1;
+          renderQuizTab(container);
+        });
+      }
+    }
+
+    /* =====================================================================
+       EVENT LISTENERS & INITIALIZATION
+       ===================================================================== */
+    document.getElementById("brand-btn").addEventListener("click", goHome);
+    document.getElementById("back-btn").addEventListener("click", goHome);
+    document.getElementById("reset-btn").addEventListener("click", function () {
+      appState = { stars: 0, unitScores: {} };
+      saveState();
+      renderHome();
+      showToast("🔄 Progres belajar berhasil direset!");
+    });
+
+    var tabButtons = document.querySelectorAll(".tab-btn");
+    for (var t = 0; t < tabButtons.length; t++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          if (currentUnit) switchTab(btn.getAttribute("data-tab"));
+        });
+      })(tabButtons[t]);
+    }
+
+    renderHome();
+    document.addEventListener("DOMContentLoaded", renderHome);
+  </script>
+</body>
+</html>
