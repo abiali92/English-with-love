@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English with Love • Kelas 4 SD/MI Semester 2</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito for playful, child-friendly readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            skyPastel: '#E0F2FE',
+            mintPastel: '#DCFCE7',
+            sunPastel: '#FEF9C3',
+            peachPastel: '#FFEDD5',
+            pinkPastel: '#FCE7F3',
+            lilacPastel: '#F3E8FF',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #dcfce7 100%);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* 3D Flip Card Effect for Flashcards */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Soft playful button press effect */
+    .btn-bouncy {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-bouncy:hover {
+      transform: translateY(-2px);
+    }
+    .btn-bouncy:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    /* Floating cloud/star animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    /* Pop-in animation */
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-700 antialiased pb-14">
+
+  <!-- Toast / Message Box (Non-blocking notification instead of alert) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-6 py-3 rounded-full bg-slate-800 text-white font-bold shadow-xl flex items-center gap-2 transition-all duration-300">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg">Pesan</span>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 border-b-4 border-sky-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand / Home button -->
+      <button onclick="goHome()" class="flex items-center gap-2.5 group text-left">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 to-emerald-400 flex items-center justify-center text-2xl shadow-md group-hover:scale-105 transition">
+          💖
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-sky-700 leading-tight">English with Love</h1>
+          <p class="text-xs font-bold text-emerald-600">Kelas 4 SD/MI • Sem. 2 (KBC)</p>
+        </div>
+      </button>
+
+      <!-- Stars & Audio toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 px-3.5 py-1.5 rounded-full shadow-sm">
+          <span class="text-lg">⭐</span>
+          <span id="total-stars" class="font-display font-bold text-amber-700 text-base">0</span>
+        </div>
+        <button id="home-btn" onclick="goHome()" class="hidden btn-bouncy px-3.5 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 font-bold text-sm border-2 border-sky-300">
+          🏠 Beranda
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-5xl mx-auto px-4 pt-6">
+
+    <!-- ================= HOME VIEW ================= -->
+    <section id="home-view" class="space-y-6 animate-pop">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-white/90 border-4 border-sky-200 shadow-lg p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
+        <div class="flex-1 space-y-3 text-center sm:text-left">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs tracking-wide border border-emerald-300">
+            ✨ Kurikulum Berbasis Cinta • Kemenag
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-slate-800 leading-snug">
+            Ayo Belajar Bahasa Inggris dengan <span class="text-pink-500">Hati Gembira!</span>
+          </h2>
+          <p class="text-slate-600 font-semibold text-sm sm:text-base">
+            Semua unit Semester 2 sudah terbuka! Pilih unit mana saja yang ingin kamu pelajari, dengarkan suaranya, mainkan gamenya, dan kumpulkan bintangnya! 🌟
+          </p>
+
+          <!-- Progress Bar -->
+          <div class="pt-2 max-w-md mx-auto sm:mx-0">
+            <div class="flex justify-between text-xs font-extrabold text-slate-600 mb-1.5">
+              <span>Progres Belajar Semester 2</span>
+              <span id="overall-progress-text">0 / 6 Unit</span>
+            </div>
+            <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden border-2 border-slate-200">
+              <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cute SVG Mascot / Emoji cluster -->
+        <div class="text-7xl sm:text-8xl animate-float select-none shrink-0 bg-gradient-to-br from-sky-100 to-pink-100 w-32 h-32 sm:w-40 sm:h-40 rounded-full flex items-center justify-center border-4 border-white shadow-inner">
+          🦉
+        </div>
+      </div>
+
+      <!-- Units Grid (All Unlocked) -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+            <span>📚</span> Pilih Unit Belajar (Semester 2)
+          </h3>
+          <span class="text-xs font-bold bg-white/80 px-3 py-1 rounded-full text-emerald-700 border border-emerald-200">
+            🔓 Semua Unit Terbuka
+          </span>
+        </div>
+
+        <div id="units-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+
+      <!-- Reset Progress (Subtle) -->
+      <div class="text-center pt-4">
+        <button onclick="resetProgress()" class="text-xs font-bold text-slate-400 hover:text-rose-500 transition underline">
+          Ulangi Progres Belajar dari Awal
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= UNIT VIEW ================= -->
+    <section id="unit-view" class="hidden space-y-6 animate-pop">
+      <!-- Unit Header Card -->
+      <div id="unit-header" class="rounded-3xl p-5 sm:p-6 border-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
+        <div class="flex items-center gap-4">
+          <div id="unit-icon" class="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl shadow-inner border-2 border-white shrink-0">🍳</div>
+          <div>
+            <span id="unit-badge" class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/80 mb-1">UNIT 7</span>
+            <h2 id="unit-title" class="text-xl sm:text-2xl font-bold text-slate-800 leading-tight">I Can Make Fried Egg</h2>
+            <p id="unit-subtitle" class="text-sm font-semibold text-slate-600">Aktivitas di rumah & can/can't</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <div id="unit-stars-badge" class="bg-amber-100 border-2 border-amber-300 text-amber-800 font-bold text-sm px-3.5 py-1.5 rounded-full">
+            ⭐ Skor Kuis: 0/5
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="flex flex-wrap gap-2 bg-white/70 p-2 rounded-2xl border-2 border-white shadow-sm">
+        <button data-tab="flashcards" onclick="switchTab('flashcards')" class="tab-btn flex-1 min-w-[120px] py-2.5 px-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-1.5">
+          🗂️ Kartu Kata
+        </button>
+        <button data-tab="material" onclick="switchTab('material')" class="tab-btn flex-1 min-w-[120px] py-2.5 px-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-1.5">
+          📖 Materi & Cinta
+        </button>
+        <button data-tab="games" onclick="switchTab('games')" class="tab-btn flex-1 min-w-[120px] py-2.5 px-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-1.5">
+          🎮 Mini-Games
+        </button>
+        <button data-tab="quiz" onclick="switchTab('quiz')" class="tab-btn flex-1 min-w-[120px] py-2.5 px-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-1.5">
+          🏆 Kuis Seru
+        </button>
+      </div>
+
+      <!-- TAB CONTENT AREA -->
+      <div id="tab-content" class="min-h-[380px]">
+        <!-- Dynamically populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       DATA KURIKULUM: KELAS 4 SD/MI SEMESTER 2 (UNIT 7 - 12)
+       Berbasis Kurikulum Merdeka (My Next Words Grade 4) + Nilai KBC Kemenag
+       ===================================================================== */
+    const CURRICULUM_DATA = [
+      {
+        id: 7,
+        title: "I Can Make Fried Egg in the Kitchen",
+        subtitle: "Aktivitas di rumah, ruangan & can/can't",
+        icon: "🍳",
+        color: { bg: "bg-orange-50", border: "border-orange-300", badge: "text-orange-700 bg-orange-100", btn: "bg-orange-400 hover:bg-orange-500" },
+        kbcValue: "Cinta & Membantu Orang Tua di Rumah",
+        kbcMessage: "Rumah adalah tempat pertama kita belajar tentang cinta. Membantu ibu memasak di dapur, menyapu lantai, atau menyiram tanaman adalah wujud bakti dan kasih sayang kita kepada orang tua. Yuk biasakan tersenyum dan berkata 'Let me help you, Mom/Dad!' ❤️🏡",
+        vocab: [
+          { word: "Make fried egg", mean: "Membuat telur goreng", read: "meik fraid eg", emoji: "🍳", ex: "I can make fried egg in the kitchen." },
+          { word: "Cook rice", mean: "Memasak nasi", read: "kuk rais", emoji: "🍚", ex: "My mother can cook rice well." },
+          { word: "Wash dishes", mean: "Mencuci piring", read: "wosh di-shes", emoji: "🍽️", ex: "I help wash dishes after dinner." },
+          { word: "Sweep the floor", mean: "Menyapu lantai", read: "swiip dhe flor", emoji: "🧹", ex: "She can sweep the floor every morning." },
+          { word: "Read a book", mean: "Membaca buku", read: "riid e buk", emoji: "📖", ex: "He can read a book in the living room." },
+          { word: "Watch TV", mean: "Menonton TV", read: "woch ti-vi", emoji: "📺", ex: "We watch TV together in the evening." },
+          { word: "Sleep", mean: "Tidur", read: "sliip", emoji: "😴", ex: "I sleep in my bedroom at night." },
+          { word: "Study", mean: "Belajar", read: "sta-di", emoji: "✏️", ex: "Ahmad can study in his bedroom." },
+          { word: "Water the plants", mean: "Menyiram tanaman", read: "wo-ter dhe plants", emoji: "🌱", ex: "I water the plants in the garden." },
+          { word: "Kitchen", mean: "Dapur", read: "ki-chen", emoji: "🧑‍🍳", ex: "The stove is in the kitchen." },
+          { word: "Living room", mean: "Ruang tamu", read: "li-ving rum", emoji: "🛋️", ex: "We welcome guests in the living room." },
+          { word: "Bedroom", mean: "Kamar tidur", read: "bed-rum", emoji: "🛏️", ex: "My bedroom is clean and tidy." }
+        ],
+        explanation: "Kita menggunakan kata <b>can</b> untuk menyatakan kemampuan (<b>bisa</b> dilakukan) dan <b>can't</b> untuk hal yang belum bisa dilakukan. Setelah <i>can/can't</i>, kata kerja tidak perlu ditambah <i>-s</i> atau <i>-ing</i>.",
+        grammarTable: [
+          { pattern: "Positif (+)", formula: "Subjek + can + Kata Kerja + Ruangan", example: "I can cook in the kitchen." },
+          { pattern: "Negatif (-)", formula: "Subjek + can't + Kata Kerja", example: "He can't swim in the pool." },
+          { pattern: "Tanya (?)", formula: "Can + Subjek + Kata Kerja...?", example: "Can you sweep the floor?" }
+        ],
+        sentences: [
+          { en: "I can make fried egg in the kitchen.", id: "Aku bisa membuat telur goreng di dapur." },
+          { en: "I can help my mother wash the dishes.", id: "Aku bisa membantu ibuku mencuci piring." },
+          { en: "She can read a book in the living room.", id: "Dia bisa membaca buku di ruang tamu." }
+        ],
+        dialogue: [
+          { speaker: "Siti", avatar: "👧", en: "What can you do in the kitchen, Ahmad?", id: "Apa yang bisa kamu lakukan di dapur, Ahmad?" },
+          { speaker: "Ahmad", avatar: "👦", en: "I can make fried egg and help my mother cook rice.", id: "Aku bisa membuat telur goreng dan membantu ibuku memasak nasi." },
+          { speaker: "Siti", avatar: "👧", en: "Wow, that is very kind! I can sweep the floor in the living room.", id: "Wah, kamu baik sekali! Aku bisa menyapu lantai di ruang tamu." },
+          { speaker: "Ahmad", avatar: "👦", en: "Let's help our parents every day!", id: "Ayo bantu orang tua kita setiap hari!" }
+        ],
+        builder: {
+          prompt: "Susun menjadi: 'Aku bisa memasak di dapur'",
+          words: ["I", "can", "cook", "in", "the", "kitchen"],
+          answer: "I can cook in the kitchen"
+        },
+        quiz: [
+          { q: "Where do you cook fried egg?", opts: ["Bedroom", "Kitchen", "Bathroom", "Garage"], ans: 1, exp: "Memasak telur goreng dilakukan di dapur (kitchen)." },
+          { q: "What is 'Menyapu lantai' in English?", opts: ["Wash dishes", "Sweep the floor", "Cook rice", "Watch TV"], ans: 1, exp: "'Sweep the floor' artinya menyapu lantai." },
+          { q: "I ___ help my parents at home. (bisa)", opts: ["can't", "is", "can", "am"], ans: 2, exp: "Gunakan 'can' untuk menyatakan bisa/mampu." },
+          { q: "Which activity do you do in the garden?", opts: ["Water the plants", "Sleep", "Cook rice", "Watch TV"], ans: 0, exp: "Menyiram tanaman (water the plants) dilakukan di kebun/halaman." },
+          { q: "Membantu orang tua di rumah adalah wujud...", opts: ["Marah", "Malas", "Cinta & bakti", "Lupa"], ans: 2, exp: "Sesuai nilai KBC, membantu orang tua adalah wujud cinta dan bakti." }
+        ]
+      },
+      {
+        id: 8,
+        title: "Be On Time!",
+        subtitle: "Membaca jam (Telling time)",
+        icon: "⏰",
+        color: { bg: "bg-sky-50", border: "border-sky-300", badge: "text-sky-700 bg-sky-100", btn: "bg-sky-400 hover:bg-sky-500" },
+        kbcValue: "Cinta Kedisiplinan & Menghargai Waktu",
+        kbcMessage: "Waktu adalah karunia dari Allah yang tidak bisa diulang. Datang tepat waktu ke sekolah, bangun pagi, dan salat tepat waktu menunjukkan rasa syukur dan cinta kita pada kedisiplinan! ⏳✨",
+        vocab: [
+          { word: "O'clock", mean: "Jam tepat", read: "o-klok", emoji: "🕛", ex: "It is seven o'clock." },
+          { word: "Half past", mean: "Lewat 30 menit", read: "haf past", emoji: "🕧", ex: "It is half past eight." },
+          { word: "Quarter past", mean: "Lewat 15 menit", read: "kwor-ter past", emoji: "🕒", ex: "It is quarter past nine." },
+          { word: "Quarter to", mean: "Kurang 15 menit", read: "kwor-ter tu", emoji: "🕘", ex: "It is quarter to ten." },
+          { word: "Morning", mean: "Pagi hari", read: "mor-ning", emoji: "🌅", ex: "Good morning, friends!" },
+          { word: "Afternoon", mean: "Siang / sore hari", read: "af-ter-nun", emoji: "☀️", ex: "I play in the afternoon." },
+          { word: "Evening", mean: "Petang / sore menjelang malam", read: "iv-ning", emoji: "🌇", ex: "We have dinner in the evening." },
+          { word: "Night", mean: "Malam hari", read: "nait", emoji: "🌙", ex: "I sleep at night." },
+          { word: "Wake up", mean: "Bangun tidur", read: "weik ap", emoji: "🥱", ex: "I wake up at 5 o'clock." },
+          { word: "Early", mean: "Lebih awal / pagi-pagi", read: "er-li", emoji: "🐦", ex: "She arrives early at school." },
+          { word: "Late", mean: "Terlambat", read: "leit", emoji: "🏃", ex: "Don't be late for class!" },
+          { word: "Clock", mean: "Jam dinding", read: "klok", emoji: "🕰️", ex: "Look at the clock on the wall." }
+        ],
+        explanation: "Untuk menyebut jam tepat gunakan <b>o'clock</b> (07.00 = <i>seven o'clock</i>). Lewat 30 menit gunakan <b>half past</b> (07.30 = <i>half past seven</i>). Lewat 15 menit gunakan <b>quarter past</b>, dan kurang 15 menit gunakan <b>quarter to</b>.",
+        grammarTable: [
+          { pattern: "Jam Tepat", formula: "It is + [angka] + o'clock", example: "06.00 = It is six o'clock." },
+          { pattern: "Lewat 30 Menit", formula: "It is half past + [angka]", example: "07.30 = It is half past seven." },
+          { pattern: "Lewat 15 Menit", formula: "It is quarter past + [angka]", example: "08.15 = It is quarter past eight." }
+        ],
+        sentences: [
+          { en: "It is seven o'clock in the morning.", id: "Sekarang pukul tujuh tepat di pagi hari." },
+          { en: "I go to school on time.", id: "Aku pergi ke sekolah tepat waktu." },
+          { en: "It is half past eight.", id: "Sekarang pukul setengah sembilan (08.30)." }
+        ],
+        dialogue: [
+          { speaker: "Budi", avatar: "👦", en: "Rina, what time is it now?", id: "Rina, jam berapa sekarang?" },
+          { speaker: "Rina", avatar: "👧", en: "It is half past six in the morning.", id: "Sekarang pukul setengah tujuh pagi." },
+          { speaker: "Budi", avatar: "👦", en: "Oh, we must go to school early so we are not late!", id: "Oh, kita harus berangkat lebih awal agar tidak terlambat!" },
+          { speaker: "Rina", avatar: "👧", en: "Yes! Being on time is a great habit.", id: "Ya! Tepat waktu adalah kebiasaan yang hebat." }
+        ],
+        builder: {
+          prompt: "Susun menjadi: 'Sekarang pukul tujuh tepat'",
+          words: ["It", "is", "seven", "o'clock"],
+          answer: "It is seven o'clock"
+        },
+        quiz: [
+          { q: "07.00 in English is...", opts: ["Seven o'clock", "Half past seven", "Six o'clock", "Eight o'clock"], ans: 0, exp: "Jam tepat (00) menggunakan kata 'o'clock'." },
+          { q: "What does 'Half past' mean?", opts: ["Tepat", "Lewat 15 menit", "Lewat 30 menit", "Kurang 15 menit"], ans: 2, exp: "'Half past' artinya lewat setengah jam (30 menit)." },
+          { q: "'Quarter to' means...", opts: ["Lewat 15 menit", "Kurang 15 menit", "Jam tepat", "Lewat 30 menit"], ans: 1, exp: "'Quarter to' artinya kurang 15 menit menuju jam berikutnya." },
+          { q: "If you come before the bell rings, you are...", opts: ["Late", "Night", "Early", "Sleep"], ans: 2, exp: "Datang sebelum bel berbunyi artinya lebih awal (early)." },
+          { q: "Datang ke sekolah tepat waktu melatih sikap...", opts: ["Disiplin", "Lupa waktu", "Sombong", "Bosan"], ans: 0, exp: "Menghargai waktu adalah wujud cinta pada kedisiplinan." }
+        ]
+      },
+      {
+        id: 9,
+        title: "I Go to School after Having Breakfast",
+        subtitle: "Rutinitas harian (Daily activities)",
+        icon: "🎒",
+        color: { bg: "bg-emerald-50", border: "border-emerald-300", badge: "text-emerald-700 bg-emerald-100", btn: "bg-emerald-400 hover:bg-emerald-500" },
+        kbcValue: "Cinta Kebersihan Diri & Semangat Belajar",
+        kbcMessage: "Sebelum menuntut ilmu, biasakan menjaga kebersihan diri, berdoa, dan sarapan sehat agar tubuh kuat dan pikiran cemerlang. Kebersihan adalah sebagian dari iman dan wujud cinta pada diri sendiri! 🌿💚",
+        vocab: [
+          { word: "Have breakfast", mean: "Sarapan pagi", read: "hav brek-fast", emoji: "🥣", ex: "I have breakfast before school." },
+          { word: "Brush teeth", mean: "Menggosok gigi", read: "brash tith", emoji: "🪥", ex: "I brush my teeth twice a day." },
+          { word: "Take a bath", mean: "Mandi", read: "teik e bath", emoji: "🛁", ex: "She takes a bath every morning." },
+          { word: "Get dressed", mean: "Memakai baju / seragam", read: "get drest", emoji: "👕", ex: "I get dressed for school." },
+          { word: "Go to school", mean: "Pergi ke sekolah", read: "gou tu skul", emoji: "🎒", ex: "We go to school happily." },
+          { word: "Have lunch", mean: "Makan siang", read: "hav lanch", emoji: "🍱", ex: "I have lunch at 12 o'clock." },
+          { word: "Play with friends", mean: "Bermain bersama teman", read: "plei with frends", emoji: "⚽", ex: "They play with friends in the afternoon." },
+          { word: "Do homework", mean: "Mengerjakan PR", read: "du hom-werk", emoji: "📝", ex: "I do homework after resting." },
+          { word: "Have dinner", mean: "Makan malam", read: "hav di-ner", emoji: "🍲", ex: "My family has dinner together." },
+          { word: "Go to bed", mean: "Pergi tidur", read: "gou tu bed", emoji: "🛌", ex: "I go to bed at 9 o'clock." },
+          { word: "Pray", mean: "Berdoa / salat", read: "prei", emoji: "🤲", ex: "We pray before eating and sleeping." },
+          { word: "Help parents", mean: "Membantu orang tua", read: "help pe-rents", emoji: "🤝", ex: "I love to help parents at home." }
+        ],
+        explanation: "Gunakan kata <b>after</b> (setelah) atau <b>before</b> (sebelum) untuk menghubungkan dua kegiatan harian. Contoh: <i>I go to school <b>after</b> having breakfast.</i>",
+        grammarTable: [
+          { pattern: "Setelah (After)", formula: "Kegiatan 2 + after + Kegiatan 1 (-ing)", example: "I study after having dinner." },
+          { pattern: "Sebelum (Before)", formula: "Kegiatan 1 + before + Kegiatan 2 (-ing)", example: "I pray before going to bed." }
+        ],
+        sentences: [
+          { en: "I go to school after having breakfast.", id: "Aku pergi ke sekolah setelah sarapan." },
+          { en: "I brush my teeth every morning.", id: "Aku menggosok gigi setiap pagi." },
+          { en: "After school, I take a rest and do homework.", id: "Setelah sekolah, aku beristirahat dan mengerjakan PR." }
+        ],
+        dialogue: [
+          { speaker: "Aisyah", avatar: "👧", en: "What do you do after waking up, Farhan?", id: "Apa yang kamu lakukan setelah bangun tidur, Farhan?" },
+          { speaker: "Farhan", avatar: "👦", en: "I pray Subuh, take a bath, and brush my teeth.", id: "Aku salat Subuh, mandi, dan menggosok gigi." },
+          { speaker: "Aisyah", avatar: "👧", en: "Do you have breakfast before going to school?", id: "Apakah kamu sarapan sebelum pergi ke sekolah?" },
+          { speaker: "Farhan", avatar: "👦", en: "Yes! Breakfast gives me energy to study.", id: "Ya! Sarapan memberiku energi untuk belajar." }
+        ],
+        builder: {
+          prompt: "Susun menjadi: 'Aku pergi ke sekolah'",
+          words: ["I", "go", "to", "school"],
+          answer: "I go to school"
+        },
+        quiz: [
+          { q: "What do you do after waking up?", opts: ["Sleep again", "Take a bath", "Go home", "Dinner"], ans: 1, exp: "Di pagi hari setelah bangun tidur, kita mandi (take a bath)." },
+          { q: "'Do homework' means...", opts: ["Bermain bola", "Sarapan", "Mengerjakan PR", "Pergi tidur"], ans: 2, exp: "'Do homework' artinya mengerjakan pekerjaan rumah (PR)." },
+          { q: "I ___ before eating and sleeping.", opts: ["pray", "run", "swim", "jump"], ans: 0, exp: "Sebagai wujud cinta Allah, kita berdoa (pray) sebelum makan dan tidur." },
+          { q: "We ___ at 9 o'clock at night.", opts: ["go to school", "have breakfast", "go to bed", "play football"], ans: 2, exp: "Pada jam 9 malam, kita pergi tidur (go to bed)." },
+          { q: "Menjaga kebersihan diri setiap pagi adalah wujud...", opts: ["Cinta kebersihan", "Malas", "Boros", "Acuh"], ans: 0, exp: "Mandi dan sikat gigi setiap hari menunjukkan cinta kebersihan diri." }
+        ]
+      },
+      {
+        id: 10,
+        title: "He Always Gets Up at 5 O'clock",
+        subtitle: "Adverbs of frequency (Kebiasaan baik)",
+        icon: "🌟",
+        color: { bg: "bg-purple-50", border: "border-purple-300", badge: "text-purple-700 bg-purple-100", btn: "bg-purple-400 hover:bg-purple-500" },
+        kbcValue: "Cinta Allah, Kebiasaan Baik & Ibadah",
+        kbcMessage: "Kebiasaan baik yang dilakukan setiap hari seperti bangun pagi, salat Subuh, membaca Al-Qur'an, dan berbagi makanan akan membuat hati kita tenang serta disayang Allah dan sesama. 🤲✨",
+        vocab: [
+          { word: "Always", mean: "Selalu (100%)", read: "ol-weis", emoji: "💯", ex: "He always gets up at 5 o'clock." },
+          { word: "Usually", mean: "Biasanya (80%)", read: "yu-zhu-a-li", emoji: "👍", ex: "She usually reads a book." },
+          { word: "Sometimes", mean: "Kadang-kadang (50%)", read: "sam-taims", emoji: "🤔", ex: "I sometimes play badminton." },
+          { word: "Never", mean: "Tidak pernah (0%)", read: "ne-ver", emoji: "🚫", ex: "We never speak rudely." },
+          { word: "Get up", mean: "Bangun dari tempat tidur", read: "get ap", emoji: "🌞", ex: "They get up early." },
+          { word: "Pray Subuh", mean: "Salat Subuh", read: "prei su-buh", emoji: "🕌", ex: "Ahmad always prays Subuh on time." },
+          { word: "Tidy up the bed", mean: "Merapikan tempat tidur", read: "tai-di ap dhe bed", emoji: "🛏️", ex: "Siti tidies up the bed every morning." },
+          { word: "Read the Qur'an", mean: "Membaca Al-Qur'an", read: "riid dhe kur-an", emoji: "📖", ex: "We usually read the Qur'an after Maghrib." },
+          { word: "Exercise", mean: "Berolahraga", read: "ek-ser-sais", emoji: "🤸", ex: "He sometimes exercises in the park." },
+          { word: "Share food", mean: "Berbagi makanan", read: "sher fud", emoji: "🍪", ex: "I always share food with my friends." },
+          { word: "Say thank you", mean: "Mengucapkan terima kasih", read: "sei thengk yu", emoji: "🙏", ex: "We always say thank you." },
+          { word: "Smile", mean: "Tersenyum", read: "smail", emoji: "😊", ex: "Always smile to everyone!" }
+        ],
+        explanation: "Untuk subjek <b>He / She / It</b>, kata kerja ditambah <b>-s / -es</b> (contoh: <i>He gets up</i>, <i>She prays</i>). Letakkan kata kebiasaan (<i>always, usually, sometimes, never</i>) <b>sebelum</b> kata kerja.",
+        grammarTable: [
+          { pattern: "I / You / We / They", formula: "Subjek + always + Kata Kerja", example: "I always say thank you." },
+          { pattern: "He / She", formula: "Subjek + always + Kata Kerja(-s/-es)", example: "He always gets up at 5 o'clock." }
+        ],
+        sentences: [
+          { en: "He always gets up at five o'clock.", id: "Dia selalu bangun pukul lima tepat." },
+          { en: "She usually reads the Qur'an in the evening.", id: "Dia biasanya membaca Al-Qur'an di sore/malam hari." },
+          { en: "We never forget to share food and smile.", id: "Kami tidak pernah lupa berbagi makanan dan tersenyum." }
+        ],
+        dialogue: [
+          { speaker: "Dina", avatar: "👧", en: "What time does your brother get up?", id: "Jam berapa kakakmu bangun tidur?" },
+          { speaker: "Rafi", avatar: "👦", en: "He always gets up at five o'clock to pray Subuh.", id: "Dia selalu bangun pukul lima tepat untuk salat Subuh." },
+          { speaker: "Dina", avatar: "👧", en: "Does he tidy up his bed?", id: "Apakah dia merapikan tempat tidurnya?" },
+          { speaker: "Rafi", avatar: "👦", en: "Yes! He usually tidies up his bed before breakfast.", id: "Ya! Dia biasanya merapikan tempat tidurnya sebelum sarapan." }
+        ],
+        builder: {
+          prompt: "Susun menjadi: 'Dia selalu bangun pagi'",
+          words: ["He", "always", "gets", "up", "early"],
+          answer: "He always gets up early"
+        },
+        quiz: [
+          { q: "What does 'Always' mean?", opts: ["Kadang-kadang", "Tidak pernah", "Selalu", "Jarang"], ans: 2, exp: "'Always' berarti selalu (100%)." },
+          { q: "He ___ gets up at 5 o'clock. (selalu)", opts: ["never", "always", "sometimes", "no"], ans: 1, exp: "Kata Bahasa Inggris untuk 'selalu' adalah 'always'." },
+          { q: "She never ___ to say thank you.", opts: ["forget", "forgets", "forgetting", "forgot"], ans: 1, exp: "Untuk subjek 'She', kata kerja ditambah '-s' menjadi 'forgets'." },
+          { q: "Which activity shows love for friends?", opts: ["Share food", "Be angry", "Never smile", "Shout"], ans: 0, exp: "Berbagi makanan (share food) menunjukkan rasa cinta kepada sesama." },
+          { q: "Bangun pagi dan salat Subuh termasuk...", opts: ["Kebiasaan baik", "Hal buruk", "Lupa waktu", "Malas"], ans: 0, exp: "Ibadah tepat waktu adalah kebiasaan baik (good habit)." }
+        ]
+      },
+      {
+        id: 11,
+        title: "How Do You Go to School?",
+        subtitle: "Alat transportasi (Transportation)",
+        icon: "🚌",
+        color: { bg: "bg-amber-50", border: "border-amber-300", badge: "text-amber-700 bg-amber-100", btn: "bg-amber-400 hover:bg-amber-500" },
+        kbcValue: "Cinta Keselamatan & Ramah Lingkungan",
+        kbcMessage: "Berjalan kaki atau naik sepeda ke sekolah membuat tubuh sehat dan udara tetap bersih. Selalu berhati-hati di jalan, gunakan helm saat naik motor, dan patuhi rambu lalu lintas ya! 🌍🚲",
+        vocab: [
+          { word: "Bicycle / Bike", mean: "Sepeda", read: "bai-si-kel / baik", emoji: "🚲", ex: "I go to school by bike." },
+          { word: "Motorcycle", mean: "Sepeda motor", read: "mo-tor-sai-kel", emoji: "🏍️", ex: "Wear a helmet on a motorcycle." },
+          { word: "Car", mean: "Mobil", read: "kar", emoji: "🚗", ex: "My uncle drives a blue car." },
+          { word: "Bus", mean: "Bus", read: "bas", emoji: "🚌", ex: "We travel to the zoo by bus." },
+          { word: "Train", mean: "Kereta api", read: "trein", emoji: "🚆", ex: "The train is very long and fast." },
+          { word: "Plane", mean: "Pesawat terbang", read: "plein", emoji: "✈️", ex: "A plane flies in the sky." },
+          { word: "Boat", mean: "Perahu / kapal", read: "bout", emoji: "⛵", ex: "The boat sails on the river." },
+          { word: "Pedicab / Becak", mean: "Becak", read: "pe-di-kab / be-chak", emoji: "🛺", ex: "My grandmother rides a pedicab." },
+          { word: "On foot", mean: "Berjalan kaki", read: "on fut", emoji: "🚶", ex: "I go to school on foot." },
+          { word: "School bus", mean: "Bus sekolah", read: "skul bas", emoji: "🚐", ex: "They wait for the school bus." },
+          { word: "Helmet", mean: "Helm pelindung", read: "hel-met", emoji: "⛑️", ex: "Always wear a helmet for safety." },
+          { word: "Road", mean: "Jalan raya", read: "roud", emoji: "🛣️", ex: "Be careful on the road." }
+        ],
+        explanation: "Gunakan kata <b>by</b> untuk kendaraan (contoh: <i>by bus, by bike, by car, by train</i>). Khusus untuk berjalan kaki, gunakan <b>on foot</b>!",
+        grammarTable: [
+          { pattern: "Bertanya", formula: "How do you go to + [tempat]?", example: "How do you go to school?" },
+          { pattern: "Naik Kendaraan", formula: "I go to [tempat] + by + [kendaraan]", example: "I go to school by bus." },
+          { pattern: "Jalan Kaki", formula: "I go to [tempat] + on foot", example: "I go to school on foot." }
+        ],
+        sentences: [
+          { en: "How do you go to school?", id: "Bagaimana kamu pergi ke sekolah?" },
+          { en: "I go to school on foot.", id: "Aku pergi ke sekolah dengan berjalan kaki." },
+          { en: "My father goes to work by motorcycle and wears a helmet.", id: "Ayahku pergi bekerja naik motor dan memakai helm." }
+        ],
+        dialogue: [
+          { speaker: "Ahmad", avatar: "👦", en: "How do you go to school, Siti?", id: "Bagaimana kamu pergi ke sekolah, Siti?" },
+          { speaker: "Siti", avatar: "👧", en: "I go to school by school bus. How about you?", id: "Aku pergi ke sekolah naik bus sekolah. Bagaimana denganmu?" },
+          { speaker: "Ahmad", avatar: "👦", en: "I go on foot because my house is near.", id: "Aku berjalan kaki karena rumahku dekat." },
+          { speaker: "Siti", avatar: "👧", en: "That's great! Walking is healthy and eco-friendly.", id: "Bagus sekali! Berjalan kaki itu sehat dan ramah lingkungan." }
+        ],
+        builder: {
+          prompt: "Susun menjadi: 'Aku pergi naik bus'",
+          words: ["I", "go", "by", "bus"],
+          answer: "I go by bus"
+        },
+        quiz: [
+          { q: "How do you say 'berjalan kaki'?", opts: ["By foot", "On foot", "By car", "In walk"], ans: 1, exp: "Berjalan kaki menggunakan preposisi 'on', yaitu 'on foot'." },
+          { q: "Which vehicle flies in the sky?", opts: ["Train", "Boat", "Plane", "Bus"], ans: 2, exp: "Pesawat terbang (plane) terbang di langit." },
+          { q: "Always wear a ___ when riding a motorcycle.", opts: ["Helmet", "Book", "Plate", "Pillow"], ans: 0, exp: "Helm (helmet) melindungi kepala saat naik motor." },
+          { q: "I go to school ___ train.", opts: ["on", "in", "by", "at"], ans: 2, exp: "Gunakan 'by' untuk alat transportasi." },
+          { q: "Saat di jalan raya kita harus mengutamakan...", opts: ["Cepat-cepatan", "Keselamatan", "Bising", "Main hp"], ans: 1, exp: "Keselamatan di jalan adalah wujud cinta pada diri dan orang lain." }
+        ]
+      },
+      {
+        id: 12,
+        title: "He Goes to School by Bike",
+        subtitle: "Transportasi, arah, & keselamatan",
+        icon: "🚲",
+        color: { bg: "bg-pink-50", border: "border-pink-300", badge: "text-pink-700 bg-pink-100", btn: "bg-pink-400 hover:bg-pink-500" },
+        kbcValue: "Cinta Kesehatan, Keselamatan & Berbagi",
+        kbcMessage: "Berangkat bersama teman dengan senyuman, mematuhi lampu lalu lintas, dan saling mengingatkan untuk berhati-hati membuat perjalanan penuh berkah dan kegembiraan! 💖🤝",
+        vocab: [
+          { word: "Go by", mean: "Pergi dengan / naik", read: "gou bai", emoji: "🚀", ex: "He goes to school by bike." },
+          { word: "Ride a bike", mean: "Mengendarai sepeda", read: "raid e baik", emoji: "🚴", ex: "I ride a bike every Sunday." },
+          { word: "Drive a car", mean: "Menyetir mobil", read: "draiv e kar", emoji: "🚘", ex: "My father can drive a car." },
+          { word: "Walk", mean: "Berjalan", read: "wok", emoji: "🚶‍♀️", ex: "We walk together carefully." },
+          { word: "Take a bus", mean: "Naik bus", read: "teik e bas", emoji: "🚌", ex: "She takes a bus to the city." },
+          { word: "Safe", mean: "Aman", read: "seif", emoji: "🛡️", ex: "Stay safe on the street!" },
+          { word: "Careful", mean: "Berhati-hati", read: "ker-ful", emoji: "👀", ex: "Be careful when crossing the road." },
+          { word: "Wear a helmet", mean: "Memakai helm", read: "wer e hel-met", emoji: "🪖", ex: "He always wears a helmet." },
+          { word: "Cross the street", mean: "Menyeberang jalan", read: "kros dhe striit", emoji: "🚸", ex: "Look left and right to cross the street." },
+          { word: "Traffic light", mean: "Lampu lalu lintas", read: "tre-fik lait", emoji: "🚦", ex: "Red light means stop!" },
+          { word: "Arrive", mean: "Tiba / sampai", read: "e-raiv", emoji: "🏫", ex: "We arrive at school at 06.45." },
+          { word: "On time", mean: "Tepat waktu", read: "on taim", emoji: "🎯", ex: "She arrives on time every day." }
+        ],
+        explanation: "Untuk subjek <b>He / She</b>, kata <b>go</b> berubah menjadi <b>goes</b> (contoh: <i>He <b>goes</b> to school by bike</i>). Kita juga belajar mematuhi <b>traffic light</b> (lampu lalu lintas) agar selalu aman (<i>safe</i>).",
+        grammarTable: [
+          { pattern: "I / You / We / They", formula: "Subjek + go to school by + [kendaraan]", example: "They go to school by bus." },
+          { pattern: "He / She", formula: "Subjek + goes to school by + [kendaraan]", example: "He goes to school by bike." }
+        ],
+        sentences: [
+          { en: "He goes to school by bike at half past six.", id: "Dia pergi ke sekolah naik sepeda pukul 06.30." },
+          { en: "Be careful when you cross the street.", id: "Berhati-hatilah saat kamu menyeberang jalan." },
+          { en: "We obey the traffic light to stay safe.", id: "Kami mematuhi lampu lalu lintas agar tetap aman." }
+        ],
+        dialogue: [
+          { speaker: "Rina", avatar: "👧", en: "Look at Budi! He goes to school by bike.", id: "Lihat Budi! Dia pergi ke sekolah naik sepeda." },
+          { speaker: "Budi", avatar: "👦", en: "Hello Rina! Yes, I always wear a helmet and stay careful.", id: "Halo Rina! Ya, aku selalu memakai helm dan berhati-hati." },
+          { speaker: "Rina", avatar: "👧", en: "Great! Let's wait for the green traffic light to cross the street.", id: "Hebat! Ayo tunggu lampu hijau untuk menyeberang jalan." },
+          { speaker: "Budi", avatar: "👦", en: "Okay, safety first so we arrive on time!", id: "Baik, utamakan keselamatan agar kita sampai tepat waktu!" }
+        ],
+        builder: {
+          prompt: "Susun menjadi: 'Dia pergi naik sepeda'",
+          words: ["He", "goes", "by", "bike"],
+          answer: "He goes by bike"
+        },
+        quiz: [
+          { q: "He ___ to school by bike.", opts: ["go", "goes", "going", "gone"], ans: 1, exp: "Untuk subjek 'He/She', kata kerja 'go' menjadi 'goes'." },
+          { q: "What does 'Cross the street' mean?", opts: ["Menyeberang jalan", "Menyetir mobil", "Memakai helm", "Tiba di sekolah"], ans: 0, exp: "'Cross the street' artinya menyeberang jalan." },
+          { q: "Red traffic light means...", opts: ["Go", "Stop", "Run", "Jump"], ans: 1, exp: "Lampu merah artinya berhenti (stop)." },
+          { q: "To stay safe on a bike, we should...", opts: ["Be careless", "Wear a helmet", "Close eyes", "Go too fast"], ans: 1, exp: "Memakai helm membantu menjaga keselamatan saat bersepeda." },
+          { q: "Saling mengingatkan untuk berhati-hati di jalan adalah wujud...", opts: ["Cinta & peduli sesama", "Iri hati", "Sombong", "Acuh"], ans: 0, exp: "Peduli keselamatan teman adalah wujud cinta sesama (KBC)." }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       STATE & LOCALSTORAGE
+       ===================================================================== */
+    const STORAGE_KEY = 'english_with_love_kbc_v1';
+    let appState = loadState();
+    let currentUnit = null;
+    let currentTab = 'flashcards';
+    let quizState = { index: 0, score: 0, answered: false };
+    let builderState = { chosen: [] };
+    let matchState = { targetIdx: 0, score: 0 };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.error(e);
+      }
+      return { stars: 0, unitScores: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error(e);
+      }
+      updateHeaderAndHome();
+    }
+
+    function resetProgress() {
+      appState = { stars: 0, unitScores: {} };
+      saveState();
+      showToast("Progres berhasil direset. Yuk mulai lagi!", "🔄");
+    }
+
+    /* =====================================================================
+       SPEECH API (TEXT-TO-SPEECH)
+       ===================================================================== */
+    function speak(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast("Browser belum mendukung suara otomatis.", "🔇");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.85; // Sedikit lebih lambat agar ramah anak SD
+      utter.pitch = 1.1;
+      window.speechSynthesis.speak(utter);
+    }
+
+    /* =====================================================================
+       UI HELPERS
+       ===================================================================== */
+    let toastTimer = null;
+    function showToast(msg, icon = "✨") {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function updateHeaderAndHome() {
+      document.getElementById('total-stars').textContent = appState.stars;
+      const completedUnits = Object.keys(appState.unitScores).filter(k => appState.unitScores[k] >= 3).length;
+      document.getElementById('overall-progress-text').textContent = `${completedUnits} / 6 Unit`;
+      document.getElementById('overall-progress-bar').style.width = `${(completedUnits / 6) * 100}%`;
+      renderUnitsGrid();
+    }
+
+    function renderUnitsGrid() {
+      const grid = document.getElementById('units-grid');
+      grid.innerHTML = CURRICULUM_DATA.map(u => {
+        const score = appState.unitScores[u.id] ?? null;
+        const badgeText = score !== null ? `⭐ ${score}/5` : `✨ Mulai`;
+        const badgeClass = score >= 3 ? 'bg-emerald-100 text-emerald-700 border-emerald-300' : 'bg-white text-slate-600 border-slate-200';
+        return `
+          <button onclick="openUnit(${u.id})" class="btn-bouncy text-left rounded-3xl p-5 border-4 ${u.color.bg} ${u.color.border} shadow-md flex flex-col justify-between gap-4 hover:shadow-lg transition">
+            <div class="flex items-start justify-between gap-2 w-full">
+              <div class="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl border border-slate-100">
+                ${u.icon}
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full border ${badgeClass}">
+                ${badgeText}
+              </span>
+            </div>
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${u.color.badge}">
+                Unit ${u.id}
+              </span>
+              <h4 class="font-display font-bold text-slate-800 text-lg mt-1.5 leading-snug">${u.title}</h4>
+              <p class="text-xs font-bold text-slate-600 mt-1">${u.subtitle}</p>
+            </div>
+            <div class="text-[11px] font-bold text-pink-600 bg-white/80 rounded-xl px-3 py-1.5 border border-pink-100 flex items-center gap-1.5">
+              <span>💖</span> ${u.kbcValue}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* =====================================================================
+       NAVIGATION
+       ===================================================================== */
+    function goHome() {
+      currentUnit = null;
+      document.getElementById('home-view').classList.remove('hidden');
+      document.getElementById('unit-view').classList.add('hidden');
+      document.getElementById('home-btn').classList.add('hidden');
+      updateHeaderAndHome();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openUnit(id) {
+      currentUnit = CURRICULUM_DATA.find(u => u.id === id);
+      if (!currentUnit) return;
+
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('unit-view').classList.remove('hidden');
+      document.getElementById('home-btn').classList.remove('hidden');
+
+      const header = document.getElementById('unit-header');
+      header.className = `rounded-3xl p-5 sm:p-6 border-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${currentUnit.color.bg} ${currentUnit.color.border}`;
+      document.getElementById('unit-icon').textContent = currentUnit.icon;
+      document.getElementById('unit-badge').textContent = `UNIT ${currentUnit.id}`;
+      document.getElementById('unit-badge').className = `inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${currentUnit.color.badge} mb-1`;
+      document.getElementById('unit-title').textContent = currentUnit.title;
+      document.getElementById('unit-subtitle').textContent = currentUnit.subtitle;
+
+      const bestScore = appState.unitScores[currentUnit.id] || 0;
+      document.getElementById('unit-stars-badge').textContent = `⭐ Skor Kuis Terbaik: ${bestScore}/5`;
+
+      switchTab('flashcards');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.className = 'tab-btn flex-1 min-w-[120px] py-2.5 px-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-1.5 bg-sky-500 text-white shadow-md';
+        } else {
+          btn.className = 'tab-btn flex-1 min-w-[120px] py-2.5 px-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-1.5 bg-white text-slate-600 hover:bg-sky-50 border border-slate-200';
+        }
+      });
+
+      const container = document.getElementById('tab-content');
+      if (tab === 'flashcards') renderFlashcards(container);
+      else if (tab === 'material') renderMaterial(container);
+      else if (tab === 'games') {
+        initMatchGame();
+        builderState.chosen = [];
+        renderGames(container);
+      }
+      else if (tab === 'quiz') {
+        quizState = { index: 0, score: 0, answered: false };
+        renderQuiz(container);
+      }
+    }
+
+    /* =====================================================================
+       TAB 1: FLASHCARDS (KARTU KOSAKATA BERGAMBAR)
+       ===================================================================== */
+    function renderFlashcards(container) {
+      container.innerHTML = `
+        <div class="space-y-4 animate-pop">
+          <div class="bg-white/80 rounded-2xl p-3.5 text-center border-2 border-sky-200 text-sm font-bold text-sky-700">
+            💡 Klik kartu untuk <b>membalik & melihat artinya + contoh kalimat</b>, atau tekan tombol <b>🔊 Suara</b>!
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            ${currentUnit.vocab.map((item) => `
+              <div class="flip-card h-64" onclick="this.classList.toggle('flipped'); speak('${item.word.replace(/'/g, "\\'")}')">
+                <div class="flip-card-inner">
+                  <!-- Front -->
+                  <div class="flip-card-front bg-white border-4 ${currentUnit.color.border} shadow-md p-4 flex flex-col items-center justify-center gap-2 text-center">
+                    <div class="text-6xl select-none">${item.emoji}</div>
+                    <h4 class="font-display font-bold text-xl text-slate-800">${item.word}</h4>
+                    <button onclick="event.stopPropagation(); speak('${item.word.replace(/'/g, "\\'")}')" class="mt-1 px-3 py-1 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 font-bold text-xs flex items-center gap-1 border border-sky-300">
+                      🔊 Dengarkan Kata
+                    </button>
+                  </div>
+                  <!-- Back -->
+                  <div class="flip-card-back ${currentUnit.color.bg} border-4 ${currentUnit.color.border} shadow-md p-4 flex flex-col items-center justify-center gap-2 text-center">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wide text-slate-500">Artinya:</span>
+                    <h4 class="font-display font-bold text-xl text-slate-800">${item.mean}</h4>
+                    <p class="text-[11px] font-bold text-slate-600 bg-white/80 px-2.5 py-0.5 rounded-full border border-slate-200">
+                      Cara baca: <i>${item.read}</i>
+                    </p>
+                    <p class="text-xs font-semibold text-slate-700 mt-1 italic">"${item.ex}"</p>
+                    <button onclick="event.stopPropagation(); speak('${item.ex.replace(/'/g, "\\'")}')" class="mt-1 px-3 py-1 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-700 font-bold text-xs border border-emerald-300">
+                      🔊 Putar Contoh
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       TAB 2: MATERI, TATA BAHASA (GRAMMAR MINI), DIALOG & PESAN CINTA (KBC)
+       ===================================================================== */
+    function renderMaterial(container) {
+      container.innerHTML = `
+        <div class="space-y-5 animate-pop">
+          <!-- Grammar Mini -->
+          <div class="bg-white rounded-3xl p-6 border-4 border-sky-200 shadow-md space-y-4">
+            <h3 class="font-display text-xl font-bold text-sky-700 flex items-center gap-2">
+              📘 Materi & Tata Bahasa (Grammar Mini)
+            </h3>
+            <p class="text-slate-700 font-semibold leading-relaxed text-base">
+              ${currentUnit.explanation}
+            </p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse rounded-2xl overflow-hidden text-sm">
+                <thead>
+                  <tr class="bg-sky-100 text-sky-800 font-extrabold">
+                    <th class="p-3 border border-sky-200">Pola</th>
+                    <th class="p-3 border border-sky-200">Rumus Sederhana</th>
+                    <th class="p-3 border border-sky-200">Contoh Kalimat</th>
+                  </tr>
+                </thead>
+                <tbody class="font-semibold text-slate-700">
+                  ${currentUnit.grammarTable.map(row => `
+                    <tr class="bg-white hover:bg-sky-50/50">
+                      <td class="p-3 border border-sky-100 font-bold text-sky-700">${row.pattern}</td>
+                      <td class="p-3 border border-sky-100">${row.formula}</td>
+                      <td class="p-3 border border-sky-100 italic">${row.example}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sentences -->
+          <div class="bg-white rounded-3xl p-6 border-4 border-emerald-200 shadow-md space-y-3">
+            <h3 class="font-display text-xl font-bold text-emerald-700 flex items-center gap-2">
+              🗣️ Contoh Kalimat (Klik untuk Suara!)
+            </h3>
+            <div class="space-y-3">
+              ${currentUnit.sentences.map(s => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-4">
+                  <div>
+                    <p class="font-display font-bold text-lg text-slate-800">${s.en}</p>
+                    <p class="text-sm font-semibold text-slate-600">${s.id}</p>
+                  </div>
+                  <button onclick="speak(\`${s.en}\`)" class="btn-bouncy shrink-0 px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-1.5">
+                    🔊 Dengarkan
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Short Conversation / Dialogue -->
+          <div class="bg-white rounded-3xl p-6 border-4 border-indigo-200 shadow-md space-y-3">
+            <h3 class="font-display text-xl font-bold text-indigo-700 flex items-center gap-2">
+              💬 Contoh Dialog (Short Conversation)
+            </h3>
+            <div class="space-y-3">
+              ${currentUnit.dialogue.map(d => `
+                <div class="flex items-start gap-3 bg-indigo-50/60 border-2 border-indigo-100 rounded-2xl p-3.5">
+                  <div class="text-3xl bg-white w-12 h-12 rounded-full flex items-center justify-center border border-indigo-200 shrink-0">
+                    ${d.avatar}
+                  </div>
+                  <div class="flex-1">
+                    <span class="text-xs font-extrabold uppercase text-indigo-700">${d.speaker}</span>
+                    <p class="font-display font-bold text-slate-800 text-base">${d.en}</p>
+                    <p class="text-xs font-semibold text-slate-600">${d.id}</p>
+                  </div>
+                  <button onclick="speak(\`${d.en}\`)" class="btn-bouncy shrink-0 px-3 py-1.5 rounded-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-xs shadow-sm">
+                    🔊
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- KBC Love Message Box -->
+          <div class="bg-gradient-to-br from-pink-50 to-amber-50 rounded-3xl p-6 border-4 border-pink-300 shadow-md flex flex-col sm:flex-row items-center gap-4">
+            <div class="text-5xl bg-white w-20 h-20 rounded-full flex items-center justify-center shadow-sm border-2 border-pink-200 shrink-0">
+              💖
+            </div>
+            <div class="space-y-1 text-center sm:text-left">
+              <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pink-200 text-pink-800">
+                Pesan Cinta (KBC) • ${currentUnit.kbcValue}
+              </span>
+              <p class="text-slate-700 font-bold text-sm sm:text-base leading-relaxed pt-1">
+                ${currentUnit.kbcMessage}
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       TAB 3: MINI-GAMES (TEBAK GAMBAR & SUSUN KALIMAT)
+       ===================================================================== */
+    function initMatchGame() {
+      matchState.targetIdx = Math.floor(Math.random() * currentUnit.vocab.length);
+    }
+
+    function renderGames(container) {
+      const target = currentUnit.vocab[matchState.targetIdx];
+      // Shuffle choices (target + 2 others)
+      const options = [target];
+      while (options.length < 3) {
+        const rand = currentUnit.vocab[Math.floor(Math.random() * currentUnit.vocab.length)];
+        if (!options.includes(rand)) options.push(rand);
+      }
+      options.sort(() => Math.random() - 0.5);
+
+      const b = currentUnit.builder;
+      const availableWords = b.words.filter((w, i) => !builderState.chosen.some(c => c.idx === i));
+
+      container.innerHTML = `
+        <div class="space-y-6 animate-pop">
+          <!-- GAME 1: Tebak Gambar -->
+          <div class="bg-white rounded-3xl p-6 border-4 border-amber-300 shadow-md space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display text-xl font-bold text-amber-700">🎯 Game 1: Tebak Gambar dari Suara!</h3>
+              <button onclick="speak('${target.word}')" class="btn-bouncy px-4 py-1.5 rounded-full bg-amber-400 hover:bg-amber-500 text-white font-bold text-sm shadow-sm">
+                🔊 Putar Kata
+              </button>
+            </div>
+            <p class="text-sm font-bold text-slate-600 text-center bg-amber-50 py-2 rounded-xl border border-amber-200">
+              Pilih gambar yang tepat untuk kata: <span class="text-amber-700 font-display text-lg ml-1">"${target.word}"</span>
+            </p>
+            <div class="grid grid-cols-3 gap-3 sm:gap-5">
+              ${options.map(opt => `
+                <button onclick="checkMatch('${opt.word}', '${target.word}')" class="btn-bouncy bg-white hover:bg-amber-50 border-4 border-slate-200 hover:border-amber-300 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 shadow-sm">
+                  <span class="text-5xl sm:text-6xl">${opt.emoji}</span>
+                  <span class="text-xs font-bold text-slate-500">${opt.mean}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- GAME 2: Susun Kalimat -->
+          <div class="bg-white rounded-3xl p-6 border-4 border-sky-300 shadow-md space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display text-xl font-bold text-sky-700">🧩 Game 2: Susun Kalimat!</h3>
+              <button onclick="builderState.chosen = []; renderGames(document.getElementById('tab-content'))" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600">
+                🔄 Reset Kata
+              </button>
+            </div>
+            <p class="text-sm font-bold text-slate-600">${b.prompt}</p>
+
+            <!-- Answer slot -->
+            <div class="min-h-[60px] p-3 rounded-2xl bg-sky-50 border-2 border-dashed border-sky-300 flex flex-wrap gap-2 items-center">
+              ${builderState.chosen.length === 0
+                ? '<span class="text-xs font-bold text-sky-400">Klik kata-kata di bawah untuk menyusun kalimat...</span>'
+                : builderState.chosen.map((c, pos) => `
+                  <button onclick="removeBuilderWord(${pos})" class="px-3.5 py-1.5 rounded-xl bg-sky-500 text-white font-display font-bold shadow-sm hover:bg-sky-600">
+                    ${c.word}
+                  </button>
+                `).join('')
+              }
+            </div>
+
+            <!-- Word bank -->
+            <div class="flex flex-wrap gap-2 justify-center">
+              ${b.words.map((w, i) => {
+                const used = builderState.chosen.some(c => c.idx === i);
+                if (used) return '';
+                return `
+                  <button onclick="addBuilderWord(${i}, '${w.replace(/'/g, "\\'")}')" class="btn-bouncy px-4 py-2 rounded-xl bg-white border-2 border-sky-300 text-sky-700 font-display font-bold shadow-sm hover:bg-sky-50">
+                    ${w}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="text-center pt-1">
+              <button onclick="checkBuilder()" class="btn-bouncy px-6 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-md">
+                ✅ Periksa Kalimat
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkMatch(picked, target) {
+      if (picked === target) {
+        appState.stars += 1;
+        saveState();
+        speak("Great job!");
+        showToast("Hebat! Jawabanmu benar (+1 ⭐)", "🎉");
+        initMatchGame();
+        renderGames(document.getElementById('tab-content'));
+      } else {
+        speak("Try again!");
+        showToast("Belum tepat, coba lagi ya! Semangat!", "💪");
+      }
+    }
+
+    function addBuilderWord(idx, word) {
+      builderState.chosen.push({ idx, word });
+      speak(word);
+      renderGames(document.getElementById('tab-content'));
+    }
+
+    function removeBuilderWord(pos) {
+      builderState.chosen.splice(pos, 1);
+      renderGames(document.getElementById('tab-content'));
+    }
+
+    function checkBuilder() {
+      const sentence = builderState.chosen.map(c => c.word).join(' ');
+      if (sentence === currentUnit.builder.answer) {
+        appState.stars += 2;
+        saveState();
+        speak(sentence);
+        showToast("Luar biasa! Kalimatmu sempurna (+2 ⭐)", "🌟");
+        builderState.chosen = [];
+        renderGames(document.getElementById('tab-content'));
+      } else {
+        showToast("Urutannya belum tepat, coba susun lagi ya!", "🤔");
+      }
+    }
+
+    /* =====================================================================
+       TAB 4: KUIS SERU (5 SOAL PILIHAN GANDA)
+       ===================================================================== */
+    function renderQuiz(container) {
+      const total = currentUnit.quiz.length;
+
+      if (quizState.index >= total) {
+        const prevBest = appState.unitScores[currentUnit.id] || 0;
+        if (quizState.score > prevBest) {
+          appState.stars += (quizState.score - prevBest);
+          appState.unitScores[currentUnit.id] = quizState.score;
+          saveState();
+        }
+        document.getElementById('unit-stars-badge').textContent = `⭐ Skor Kuis Terbaik: ${appState.unitScores[currentUnit.id] || 0}/5`;
+
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 border-4 border-amber-300 shadow-lg text-center space-y-4 animate-pop">
+            <div class="text-7xl animate-float">🏆</div>
+            <h3 class="font-display text-3xl font-bold text-slate-800">Kuis Selesai!</h3>
+            <p class="text-lg font-bold text-slate-600">
+              Skor Kamu: <span class="text-amber-600 text-2xl">${quizState.score} / ${total}</span>
+            </p>
+            <p class="text-sm font-bold text-emerald-700 bg-emerald-50 inline-block px-4 py-2 rounded-full border border-emerald-200">
+              ${quizState.score >= 4 ? "Keren sekali! Kamu anak hebat yang rajin belajar! 🌟" : "Tetap semangat belajar ya, coba ulangi agar lebih baik! 💪"}
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-3">
+              <button onclick="switchTab('quiz')" class="btn-bouncy px-6 py-2.5 rounded-full bg-amber-400 hover:bg-amber-500 text-white font-bold shadow-md">
+                🔄 Ulangi Kuis
+              </button>
+              <button onclick="goHome()" class="btn-bouncy px-6 py-2.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white font-bold shadow-md">
+                🏠 Pilih Unit Lain
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const item = currentUnit.quiz[quizState.index];
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-4 border-purple-200 shadow-md space-y-5 animate-pop">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-100 text-purple-700">
+              Soal ${quizState.index + 1} dari ${total}
+            </span>
+            <span class="text-sm font-extrabold text-amber-600">⭐ Benar: ${quizState.score}</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-800">${item.q}</h3>
+            <button onclick="speak(\`${item.q}\`)" class="shrink-0 w-10 h-10 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-700 flex items-center justify-center text-lg" title="Dengarkan soal">
+              🔊
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${item.opts.map((opt, idx) => `
+              <button onclick="answerQuiz(${idx})" class="quiz-opt btn-bouncy text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-purple-400 hover:bg-purple-50 font-bold text-slate-700 flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-sm font-extrabold text-slate-600 shrink-0">
+                  ${['A','B','C','D'][idx]}
+                </span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(choice) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+
+      const item = currentUnit.quiz[quizState.index];
+      const buttons = document.querySelectorAll('.quiz-opt');
+
+      buttons.forEach((btn, idx) => {
+        if (idx === item.ans) {
+          btn.className = 'quiz-opt text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-100 font-bold text-emerald-800 flex items-center gap-3';
+        } else if (idx === choice) {
+          btn.className = 'quiz-opt text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-100 font-bold text-rose-700 flex items-center gap-3';
+        }
+      });
+
+      if (choice === item.ans) {
+        quizState.score += 1;
+        speak("Correct!");
+        showToast("Benar! " + (item.exp || "Pintar sekali!"), "🌟");
+      } else {
+        speak("Good try!");
+        showToast(item.exp || "Kurang tepat, yuk lanjut ke soal berikutnya!", "💡");
+      }
+
+      setTimeout(() => {
+        quizState.index += 1;
+        quizState.answered = false;
+        renderQuiz(document.getElementById('tab-content'));
+      }, 2200);
+    }
+
+      setTimeout(() => {
+        quizState.index += 1;
+        quizState.answered = false;
+        renderQuiz(document.getElementById('tab-content'));
+      }, 1200);
+    }
+
+    /* =====================================================================
+       INIT
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderAndHome();
+    });
+  </script>
+</body>
+</html>
